@@ -3622,7 +3622,7 @@
         </div> <!-- 結束 pet-container -->
     </div> <!-- 結束 message-module2 -->
 
-    <!-- ==================== 📖 認知字詞卡 · 雙語學習專區 (1-150詞 一次一張大卡片，放置於電子小狗下方) ==================== -->
+    <!-- ==================== 📖 認知字詞卡 · 雙語學習專區 (1-300詞 一次一張大卡片，放置於電子小狗下方) ==================== -->
     <div class="module vocab-module" id="vocab-card-module">
         <h3 style="text-align: center; color: #433527; font-size: 24px; border-left: none; padding-left: 0; margin-bottom: 4px; font-weight: 900;">📖 認知字詞卡 · 雙語學習 🌟</h3>
         <p style="text-align: center; color: #6d5d4d; font-size: 13.5px; margin: 0 0 12px 0; font-weight: bold;">🔊 點擊大卡片或按鈕聽真人發音 · Listen & Learn</p>
@@ -3655,13 +3655,13 @@
             </button>
         </div>
 
-        <!-- 伸縮滑桿 (Slider Bar 1 ~ 150) -->
+        <!-- 伸縮滑桿 (Slider Bar 1 ~ 300) -->
         <div style="background: #ded6c5; border: 1.5px solid #c2b6a0; border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <span style="font-size: 13px; font-weight: bold; color: #3b3026;">🎚️ 滑動快速選詞:</span>
-                <span id="vocab-slider-val" style="font-size: 13.5px; font-weight: 900; color: #433527; background: #fbf9f4; padding: 2px 8px; border-radius: 10px; border: 1px solid #a89a87;">第 1 / 150 詞</span>
+                <span id="vocab-slider-val" style="font-size: 13.5px; font-weight: 900; color: #433527; background: #fbf9f4; padding: 2px 8px; border-radius: 10px; border: 1px solid #a89a87;">第 1 / 300 詞</span>
             </div>
-            <input type="range" id="vocab-range-slider" min="1" max="150" value="1" step="1" style="width: 100%; cursor: pointer; accent-color: #5a6b5c;" oninput="onVocabSliderChange(this.value)">
+            <input type="range" id="vocab-range-slider" min="1" max="300" value="1" step="1" style="width: 100%; cursor: pointer; accent-color: #5a6b5c;" oninput="onVocabSliderChange(this.value)">
         </div>
 
         <!-- 隨機抽一張按鈕 -->
@@ -3672,12 +3672,12 @@
             </button>
         </div>
 
-        <!-- 伸縮展開快速跳段按鈕 (1-10, 11-20 ... 141-150) -->
+        <!-- 伸縮展開快速跳段按鈕 (1-10, 11-20 ... 291-300) -->
         <div>
             <button id="vocab-toggle-drawer-btn" onclick="toggleVocabDrawer()" style="width: 100%; padding: 8px 12px; font-size: 13.5px; font-weight: 900; color: #3b3026; background: #ded6c5; border: 2px solid #b8ab96; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; transform: none !important; text-align: left; line-height: 1.3;">
                 <div>
-                    <span id="vocab-drawer-title">📑 展開 1-150 快速跳段按鈕</span>
-                    <span style="display: block; font-size: 11px; font-weight: bold; color: #6d5d4d; margin-top: 2px; letter-spacing: 0.2px;">Expand 1-150 Quick Section Buttons</span>
+                    <span id="vocab-drawer-title">📑 展開 1-300 快速跳段按鈕</span>
+                    <span style="display: block; font-size: 11px; font-weight: bold; color: #6d5d4d; margin-top: 2px; letter-spacing: 0.2px;">Expand 1-300 Quick Section Buttons</span>
                 </div>
                 <span id="vocab-drawer-arrow" style="font-size: 13px; margin-left: 8px; color: #433527;">▼</span>
             </button>
@@ -7964,7 +7964,7 @@ window.addEventListener('load', () => {
     }
 </script>
 <script>
-// =================== [ 📖 認知字詞卡 · 雙語學習專區 (1-150詞) 完整資料庫與控制 ] ===================
+// =================== [ 📖 認知字詞卡 · 雙語學習專區 (1-300詞) 完整資料庫與控制 ] ===================
 // =========================================================================================
 
 const vocabList150 = [
@@ -8117,7 +8117,157 @@ const vocabList150 = [
     { num: 147, zh: "天天開心", en: "Happy every day", emoji: "🌟" },
     { num: 148, zh: "慢慢進步", en: "Step by step", emoji: "📈" },
     { num: 149, zh: "你最棒了", en: "You are the best", emoji: "🏆" },
-    { num: 150, zh: "我愛大家", en: "I love everyone", emoji: "❤️" }
+    { num: 150, zh: "我愛大家", en: "I love everyone", emoji: "❤️" },
+    { num: 151, zh: "獅子", en: "Lion", emoji: "🦁" },
+    { num: 152, zh: "老虎", en: "Tiger", emoji: "🐯" },
+    { num: 153, zh: "長頸鹿", en: "Giraffe", emoji: "🦒" },
+    { num: 154, zh: "斑馬", en: "Zebra", emoji: "🦓" },
+    { num: 155, zh: "熊貓", en: "Panda", emoji: "🐼" },
+    { num: 156, zh: "猴子", en: "Monkey", emoji: "🐵" },
+    { num: 157, zh: "無尾熊", en: "Koala", emoji: "🐨" },
+    { num: 158, zh: "袋鼠", en: "Kangaroo", emoji: "🦘" },
+    { num: 159, zh: "海豚", en: "Dolphin", emoji: "🐬" },
+    { num: 160, zh: "鯨魚", en: "Whale", emoji: "🐳" },
+    { num: 161, zh: "海龜", en: "Sea turtle", emoji: "🐢" },
+    { num: 162, zh: "小丑魚", en: "Clownfish", emoji: "🐠" },
+    { num: 163, zh: "螃蟹", en: "Crab", emoji: "🦀" },
+    { num: 164, zh: "章魚", en: "Octopus", emoji: "🐙" },
+    { num: 165, zh: "水母", en: "Jellyfish", emoji: "🪼" },
+    { num: 166, zh: "企鵝", en: "Penguin", emoji: "🐧" },
+    { num: 167, zh: "北極熊", en: "Polar bear", emoji: "🐻‍❄️" },
+    { num: 168, zh: "小蜜蜂", en: "Bee", emoji: "🐝" },
+    { num: 169, zh: "小瓢蟲", en: "Ladybug", emoji: "🐞" },
+    { num: 170, zh: "小蜻蜓", en: "Dragonfly", emoji: "🦗" },
+    { num: 171, zh: "櫻桃", en: "Cherries", emoji: "🍒" },
+    { num: 172, zh: "鳳梨", en: "Pineapple", emoji: "🍍" },
+    { num: 173, zh: "芒果", en: "Mango", emoji: "🥭" },
+    { num: 174, zh: "奇異果", en: "Kiwi", emoji: "🥝" },
+    { num: 175, zh: "藍莓", en: "Blueberries", emoji: "🫐" },
+    { num: 176, zh: "水蜜桃", en: "Peach", emoji: "🍑" },
+    { num: 177, zh: "蘋果汁", en: "Apple juice", emoji: "🧃" },
+    { num: 178, zh: "甜玉米", en: "Corn", emoji: "🌽" },
+    { num: 179, zh: "紅番茄", en: "Tomato", emoji: "🍅" },
+    { num: 180, zh: "馬鈴薯", en: "Potato", emoji: "🥔" },
+    { num: 181, zh: "大南瓜", en: "Pumpkin", emoji: "🎃" },
+    { num: 182, zh: "小蘑菇", en: "Mushroom", emoji: "🍄" },
+    { num: 183, zh: "熱披薩", en: "Pizza", emoji: "🍕" },
+    { num: 184, zh: "大漢堡", en: "Burger", emoji: "🍔" },
+    { num: 185, zh: "炸薯條", en: "French fries", emoji: "🍟" },
+    { num: 186, zh: "甜甜圈", en: "Donut", emoji: "🍩" },
+    { num: 187, zh: "爆米花", en: "Popcorn", emoji: "🍿" },
+    { num: 188, zh: "冰淇淋", en: "Ice cream", emoji: "🍦" },
+    { num: 189, zh: "小湯匙", en: "Spoon", emoji: "🥄" },
+    { num: 190, zh: "小叉子", en: "Fork", emoji: "🍴" },
+    { num: 191, zh: "親愛爸爸", en: "Father", emoji: "👨" },
+    { num: 192, zh: "親愛媽媽", en: "Mother", emoji: "👩" },
+    { num: 193, zh: "慈祥爺爺", en: "Grandpa", emoji: "👴" },
+    { num: 194, zh: "慈祥奶奶", en: "Grandma", emoji: "👵" },
+    { num: 195, zh: "帥氣哥哥", en: "Older brother", emoji: "👦" },
+    { num: 196, zh: "漂亮姊姊", en: "Older sister", emoji: "👧" },
+    { num: 197, zh: "可愛弟弟", en: "Younger brother", emoji: "👶" },
+    { num: 198, zh: "乖巧妹妹", en: "Younger sister", emoji: "🧒" },
+    { num: 199, zh: "學校老師", en: "Teacher", emoji: "🧑‍🏫" },
+    { num: 200, zh: "愛心醫生", en: "Doctor", emoji: "👨‍⚕️" },
+    { num: 201, zh: "溫柔護理師", en: "Nurse", emoji: "👩‍⚕️" },
+    { num: 202, zh: "英勇警察", en: "Police officer", emoji: "👮" },
+    { num: 203, zh: "勇敢消防員", en: "Firefighter", emoji: "👨‍🚒" },
+    { num: 204, zh: "厲害廚師", en: "Chef", emoji: "👨‍🍳" },
+    { num: 205, zh: "綠衣郵差", en: "Mail carrier", emoji: "📮" },
+    { num: 206, zh: "太空探險家", en: "Astronaut", emoji: "👨‍🚀" },
+    { num: 207, zh: "安全司機", en: "Driver", emoji: "🧑‍✈️" },
+    { num: 208, zh: "辛勤農夫", en: "Farmer", emoji: "🧑‍🌾" },
+    { num: 209, zh: "美麗學校", en: "School", emoji: "🏫" },
+    { num: 210, zh: "明亮教室", en: "Classroom", emoji: "🚪" },
+    { num: 211, zh: "書桌", en: "Desk", emoji: "🪵" },
+    { num: 212, zh: "木椅", en: "Chair", emoji: "🪑" },
+    { num: 213, zh: "溫暖床鋪", en: "Bed", emoji: "🛏️" },
+    { num: 214, zh: "客廳沙發", en: "Sofa", emoji: "🛋️" },
+    { num: 215, zh: "安全大門", en: "Door", emoji: "🚪" },
+    { num: 216, zh: "明亮窗戶", en: "Window", emoji: "🪟" },
+    { num: 217, zh: "滴答時鐘", en: "Clock", emoji: "⏰" },
+    { num: 218, zh: "明亮電燈", en: "Lamp", emoji: "💡" },
+    { num: 219, zh: "彩色電視", en: "Television", emoji: "📺" },
+    { num: 220, zh: "神奇電腦", en: "Computer", emoji: "💻" },
+    { num: 221, zh: "響鈴電話", en: "Telephone", emoji: "☎️" },
+    { num: 222, zh: "保鮮冰箱", en: "Refrigerator", emoji: "🧊" },
+    { num: 223, zh: "自動洗衣機", en: "Washing machine", emoji: "🫧" },
+    { num: 224, zh: "涼涼風扇", en: "Fan", emoji: "🪭" },
+    { num: 225, zh: "清晰鏡子", en: "Mirror", emoji: "🪞" },
+    { num: 226, zh: "乾淨毛巾", en: "Towel", emoji: "🧖" },
+    { num: 227, zh: "環保水杯", en: "Cup", emoji: "🥛" },
+    { num: 228, zh: "兒童牙刷", en: "Toothbrush", emoji: "🪥" },
+    { num: 229, zh: "香香肥皂", en: "Soap", emoji: "🧼" },
+    { num: 230, zh: "軟軟枕頭", en: "Pillow", emoji: "💤" },
+    { num: 231, zh: "大晴天", en: "Sunny day", emoji: "☀️" },
+    { num: 232, zh: "多雲陰天", en: "Cloudy day", emoji: "☁️" },
+    { num: 233, zh: "綿綿細雨", en: "Rainy day", emoji: "🌧️" },
+    { num: 234, zh: "轟隆打雷", en: "Thunder", emoji: "⚡" },
+    { num: 235, zh: "美麗下雪", en: "Snowy day", emoji: "❄️" },
+    { num: 236, zh: "涼爽微風", en: "Windy day", emoji: "💨" },
+    { num: 237, zh: "七色彩虹", en: "Rainbow", emoji: "🌈" },
+    { num: 238, zh: "溫暖春天", en: "Spring", emoji: "🌸" },
+    { num: 239, zh: "熱情夏天", en: "Summer", emoji: "🌻" },
+    { num: 240, zh: "涼爽秋天", en: "Autumn", emoji: "🍁" },
+    { num: 241, zh: "銀白冬天", en: "Winter", emoji: "⛄" },
+    { num: 242, zh: "美麗地球", en: "Earth", emoji: "🌍" },
+    { num: 243, zh: "紅色火星", en: "Mars", emoji: "🪐" },
+    { num: 244, zh: "浩瀚太空", en: "Space", emoji: "🌌" },
+    { num: 245, zh: "沖天火箭", en: "Rocket", emoji: "🚀" },
+    { num: 246, zh: "人造衛星", en: "Satellite", emoji: "🛰️" },
+    { num: 247, zh: "許願流星", en: "Shooting star", emoji: "🌠" },
+    { num: 248, zh: "白白雲朵", en: "White cloud", emoji: "⛅" },
+    { num: 249, zh: "蔚藍大海", en: "Blue ocean", emoji: "🌊" },
+    { num: 250, zh: "雄偉高山", en: "High mountain", emoji: "⛰️" },
+    { num: 251, zh: "正圓形", en: "Circle", emoji: "⚪" },
+    { num: 252, zh: "正方形", en: "Square", emoji: "⬛" },
+    { num: 253, zh: "三角形", en: "Triangle", emoji: "🔺" },
+    { num: 254, zh: "愛心形", en: "Heart shape", emoji: "💖" },
+    { num: 255, zh: "五角星形", en: "Star shape", emoji: "⭐" },
+    { num: 256, zh: "橢圓形", en: "Oval", emoji: "🥚" },
+    { num: 257, zh: "優雅鋼琴", en: "Piano", emoji: "🎹" },
+    { num: 258, zh: "木製吉他", en: "Guitar", emoji: "🎸" },
+    { num: 259, zh: "咚咚大鼓", en: "Drum", emoji: "🥁" },
+    { num: 260, zh: "動聽小提琴", en: "Violin", emoji: "🎻" },
+    { num: 261, zh: "彩色木琴", en: "Xylophone", emoji: "🎶" },
+    { num: 262, zh: "活力籃球", en: "Basketball", emoji: "🏀" },
+    { num: 263, zh: "全壘打棒球", en: "Baseball", emoji: "⚾" },
+    { num: 264, zh: "敏捷羽球", en: "Badminton", emoji: "🏸" },
+    { num: 265, zh: "熱血桌球", en: "Table tennis", emoji: "🏓" },
+    { num: 266, zh: "清涼溜冰", en: "Ice skating", emoji: "⛸️" },
+    { num: 267, zh: "高飛風箏", en: "Kite", emoji: "🪁" },
+    { num: 268, zh: "快樂跑步", en: "Running", emoji: "🏃" },
+    { num: 269, zh: "活力跳繩", en: "Jump rope", emoji: "🪢" },
+    { num: 270, zh: "敏捷體操", en: "Gymnastics", emoji: "🤸" },
+    { num: 271, zh: "靜心聆聽", en: "Listening quietly", emoji: "🧘" },
+    { num: 272, zh: "溫柔體貼", en: "Gentle and caring", emoji: "🕊️" },
+    { num: 273, zh: "誠實正直", en: "Honest", emoji: "😇" },
+    { num: 274, zh: "耐心等待", en: "Patient", emoji: "⏳" },
+    { num: 275, zh: "團隊合作", en: "Teamwork", emoji: "🤝" },
+    { num: 276, zh: "關心朋友", en: "Caring for friends", emoji: "💗" },
+    { num: 277, zh: "勤勞主動", en: "Diligent", emoji: "🐝" },
+    { num: 278, zh: "節約資源", en: "Saving resources", emoji: "💧" },
+    { num: 279, zh: "生活整潔", en: "Keep tidy", emoji: "🧹" },
+    { num: 280, zh: "遵守時間", en: "Punctual", emoji: "⌚" },
+    { num: 281, zh: "互相尊重", en: "Respect each other", emoji: "🙇" },
+    { num: 282, zh: "慷慨分享", en: "Generous sharing", emoji: "🎁" },
+    { num: 283, zh: "樂觀開朗", en: "Optimistic", emoji: "☀️" },
+    { num: 284, zh: "孝順長輩", en: "Filial piety", emoji: "👨‍👩‍👦" },
+    { num: 285, zh: "謙虛好學", en: "Humble learner", emoji: "🌾" },
+    { num: 286, zh: "寬容包容", en: "Forgiving", emoji: "🤍" },
+    { num: 287, zh: "探索世界", en: "Explore the world", emoji: "🔭" },
+    { num: 288, zh: "獨立思考", en: "Independent thinking", emoji: "💡" },
+    { num: 289, zh: "喜愛閱讀", en: "Love reading", emoji: "📖" },
+    { num: 290, zh: "發揮創造", en: "Creative mind", emoji: "🎨" },
+    { num: 291, zh: "充滿希望", en: "Full of hope", emoji: "🌈" },
+    { num: 292, zh: "滿滿自信", en: "Self confident", emoji: "🦁" },
+    { num: 293, zh: "閃閃發光", en: "Shining bright", emoji: "✨" },
+    { num: 294, zh: "天天進步", en: "Daily progress", emoji: "📈" },
+    { num: 295, zh: "快樂童年", en: "Happy childhood", emoji: "🎠" },
+    { num: 296, zh: "愛心滿滿", en: "Full of love", emoji: "💖" },
+    { num: 297, zh: "健康成長", en: "Grow healthy", emoji: "🥦" },
+    { num: 298, zh: "勇敢逐夢", en: "Chase dreams", emoji: "🚀" },
+    { num: 299, zh: "永遠愛你", en: "Love you forever", emoji: "👨‍👩‍👧‍👦" },
+    { num: 300, zh: "世界美好", en: "Wonderful world", emoji: "🌟" }
 ];
 
 let currentVocabLang = 'zh'; // 'zh' | 'en' | 'both'
