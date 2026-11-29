@@ -10059,6 +10059,7 @@ const dcCharacters = {
         gender: 'male',
         base: 'teslaonlin.jpg',
         talk: 'teslaonlin_talk.jpg',
+        audioSrc: 'askq1.mp3',
         pitch: 0.9,
         greetZh: '哈囉！小朋友你好，我是特斯拉老師，我們一起來練習說話吧！',
         greetEn: 'Hello! I am Teacher Tesla. Let us practice speaking together!'
@@ -10068,6 +10069,7 @@ const dcCharacters = {
         gender: 'female',
         base: 'teacher_female.jpg',
         talk: 'teacher_female_talk.jpg',
+        audioSrc: 'askq1_female.mp3',
         pitch: 1.08,
         greetZh: '小朋友你好呀！我是溫柔女老師，今天也要開開心心學說話喔！',
         greetEn: 'Hello sweetie! Let us learn and speak happily today!'
@@ -10077,6 +10079,7 @@ const dcCharacters = {
         gender: 'boy',
         base: 'teacher_boy.jpg',
         talk: 'teacher_boy_talk.jpg',
+        audioSrc: 'askq1_boy.mp3',
         pitch: 1.38,
         greetZh: '嗨！你好呀！我們一起來玩問答遊戲跟唸兒歌吧！',
         greetEn: 'Hi friend! Let us play speaking games together!'
@@ -10086,6 +10089,7 @@ const dcCharacters = {
         gender: 'girl',
         base: 'teacher_girl.jpg',
         talk: 'teacher_girl_talk.jpg',
+        audioSrc: 'askq1_girl.mp3',
         pitch: 1.45,
         greetZh: '哈囉！很高興認識你，我們一起大聲開口練習說話吧！',
         greetEn: 'Hello! Nice to meet you, let us practice speaking aloud together!'
@@ -10093,6 +10097,7 @@ const dcCharacters = {
 };
 
 let dcCurrentChar = 'tesla';
+let dcAudioSwitchToken = 0;
 
 function dcSelectCharacter(charKey) {
     if (!dcCharacters[charKey]) return;
@@ -10112,6 +10117,48 @@ function dcSelectCharacter(charKey) {
         const b = document.getElementById(`dc-char-${k}`);
         if (b) b.classList.toggle('active', k === charKey);
     });
+
+    // 若正在朗讀語音合成，先停止舊角色聲音避免錯亂
+    if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        dcStopAllSpeech();
+    }
+
+    // 即時監控並無縫切換成該角色的專屬 MP3 聲軌（保留目前播放秒數、速度與播放狀態）
+    const audio = document.getElementById('daily-conv-audio');
+    const playBtn = document.getElementById('dc-audio-play-btn');
+    if (audio && ch.audioSrc) {
+        const wasPlaying = !audio.paused && !audio.ended;
+        const savedTime = audio.currentTime || 0;
+        const savedRate = audio.playbackRate || 1.0;
+        const savedMuted = !!audio.muted;
+        const myToken = ++dcAudioSwitchToken;
+
+        audio.pause();
+        audio.src = ch.audioSrc;
+        audio.load();
+
+        const restoreAndPlay = () => {
+            if (myToken !== dcAudioSwitchToken) return;
+            try {
+                if (isFinite(audio.duration) && savedTime < audio.duration) {
+                    audio.currentTime = savedTime;
+                }
+            } catch (e) {}
+            audio.playbackRate = savedRate;
+            audio.muted = savedMuted;
+            if (wasPlaying) {
+                audio.play().then(() => {
+                    if (playBtn) playBtn.textContent = '⏸️ 暫停原音';
+                }).catch(e => console.log('Switch track play error:', e));
+            }
+        };
+
+        if (audio.readyState >= 1) {
+            restoreAndPlay();
+        } else {
+            audio.addEventListener('loadedmetadata', restoreAndPlay, { once: true });
+        }
+    }
 }
 
 function dcAvatarGreet() {
@@ -10129,10 +10176,12 @@ function dcToggleAudio() {
     const playBtn = document.getElementById('dc-audio-play-btn');
     if (!audio) return;
     dcStopAllSpeech();
+    const ch = dcCharacters[dcCurrentChar] || dcCharacters.tesla;
     if (audio.paused) {
-        // 原音檔 askq1.mp3 為特斯拉先生男聲錄音，自動切換回特斯拉老師避免女老師發男聲
-        if (dcCurrentChar !== 'tesla') {
-            dcSelectCharacter('tesla');
+        // 確保目前音軌與所選角色一致
+        if (ch.audioSrc && !(audio.currentSrc || audio.src || '').endsWith(ch.audioSrc)) {
+            audio.src = ch.audioSrc;
+            audio.load();
         }
         audio.play().then(() => {
             if (playBtn) playBtn.textContent = '⏸️ 暫停原音';
