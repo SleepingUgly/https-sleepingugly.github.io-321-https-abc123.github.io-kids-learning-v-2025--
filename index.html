@@ -3711,7 +3711,7 @@
     <div class="dc-section-drawer" id="dc-section-drawer">
         <!-- 🎵 綜合簡易問答（原音播放器整理進分區抽屜內） -->
         <div class="daily-conv-audio-box" style="margin-bottom:8px;">
-            <div class="dc-audio-section-label">🎧 綜合簡易問答</div>
+            <div class="dc-audio-section-label" id="dc-audio-section-label">🎧 綜合簡易問答</div>
             <audio id="daily-conv-audio" preload="metadata" style="display:none;">
                 <source src="askq1.mp3" type="audio/mpeg">
             </audio>
@@ -9931,11 +9931,13 @@ function initDailyConvAudio() {
     if (!audio) return;
 
     audio.addEventListener('loadedmetadata', () => {
+        if (dcAudioPlayerMode !== 'mp3') return;
         if (timeEl) timeEl.textContent = `0:00 / ${dcFormatTime(audio.duration)}`;
         if (seekEl && isFinite(audio.duration)) seekEl.max = audio.duration;
     });
 
     audio.addEventListener('timeupdate', () => {
+        if (dcAudioPlayerMode !== 'mp3') return;
         if (seekEl && isFinite(audio.duration)) {
             seekEl.max = audio.duration;
             seekEl.value = audio.currentTime;
@@ -9947,12 +9949,12 @@ function initDailyConvAudio() {
     });
 
     audio.addEventListener('play', () => {
-        if (playBtn) playBtn.textContent = '⏸️ 暫停原音';
+        if (dcAudioPlayerMode === 'mp3' && playBtn) playBtn.textContent = '⏸️ 暫停原音';
         dcStartAudioVoiceMonitor(audio);
     });
 
     audio.addEventListener('pause', () => {
-        if (playBtn) playBtn.textContent = '▶️ 播放原音';
+        if (dcAudioPlayerMode === 'mp3' && playBtn) playBtn.textContent = '▶️ 播放原音';
         dcStopAudioVoiceMonitor();
         dcStopTalkingAnim();
         dcSetListeningState(false);
@@ -10203,9 +10205,90 @@ function dcAvatarGreet() {
     dcSpeakPair(ch.greetZh, ch.greetEn);
 }
 
+let dcAudioPlayerMode = 'mp3'; // 'mp3' (綜合簡易問答 6:07) | 'section' (當前選中分區，如 趣味兒歌童謠)
+
+function dcGetCurrentSectionItems() {
+    const list = dcGetActiveList();
+    const cur = list[dcCurrentIndex];
+    if (!cur) return { cat: '', items: [], localIdx: 0 };
+    const items = [];
+    let localIdx = 0;
+    list.forEach((it, i) => {
+        if (it.cat === cur.cat) {
+            if (i === dcCurrentIndex) localIdx = items.length;
+            items.push({ item: it, globalIdx: i });
+        }
+    });
+    return { cat: cur.cat, items, localIdx };
+}
+
+function dcUpdatePlayerBoxUI() {
+    const labelEl = document.getElementById('dc-audio-section-label');
+    const playBtn = document.getElementById('dc-audio-play-btn');
+    const timeEl = document.getElementById('dc-audio-time');
+    const seekEl = document.getElementById('dc-audio-seek');
+    const audio = document.getElementById('daily-conv-audio');
+
+    if (dcAudioPlayerMode === 'mp3') {
+        if (labelEl) labelEl.textContent = '🎧 綜合簡易問答';
+        if (playBtn) playBtn.textContent = (audio && !audio.paused) ? '⏸️ 暫停原音' : '▶️ 播放原音';
+        if (audio && seekEl) {
+            seekEl.min = 0;
+            seekEl.max = isFinite(audio.duration) ? audio.duration : 367;
+            seekEl.step = 0.1;
+            seekEl.value = audio.currentTime || 0;
+        }
+        if (timeEl) {
+            const curT = audio ? dcFormatTime(audio.currentTime) : '0:00';
+            const durT = (audio && isFinite(audio.duration)) ? dcFormatTime(audio.duration) : '6:07';
+            timeEl.textContent = `${curT} / ${durT}`;
+        }
+    } else {
+        const sec = dcGetCurrentSectionItems();
+        if (labelEl) labelEl.textContent = sec.cat || '🎵 分區朗讀';
+        const isSpeaking = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
+        if (playBtn) playBtn.textContent = isSpeaking ? '⏹️ 停止朗讀' : '▶️ 播放本區';
+        if (timeEl) {
+            const unit = dcCurrentMode === 'qa' ? '題' : '篇';
+            timeEl.textContent = `第 ${sec.localIdx + 1} / ${sec.items.length} ${unit}`;
+        }
+        if (seekEl) {
+            seekEl.min = 1;
+            seekEl.max = Math.max(1, sec.items.length);
+            seekEl.step = 1;
+            seekEl.value = sec.localIdx + 1;
+        }
+    }
+}
+
+function dcSelectComprehensiveAudio() {
+    dcStopAllSpeech();
+    dcAudioPlayerMode = 'mp3';
+    dcRenderSectionButtons();
+    dcUpdatePlayerBoxUI();
+}
+
 function dcToggleAudio() {
     const audio = document.getElementById('daily-conv-audio');
     const playBtn = document.getElementById('dc-audio-play-btn');
+
+    if (dcAudioPlayerMode === 'section') {
+        if (audio && !audio.paused) audio.pause();
+        const isSpeaking = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
+        if (isSpeaking || dcIsTalkingNow) {
+            dcStopAllSpeech();
+            if (playBtn) playBtn.textContent = '▶️ 播放本區';
+        } else {
+            if (playBtn) playBtn.textContent = '⏹️ 停止朗讀';
+            if (dcCurrentMode === 'read') {
+                dcRunRepeatAfterMe(false);
+            } else {
+                dcRunQAInteractive();
+            }
+        }
+        return;
+    }
+
     if (!audio) return;
     dcStopAllSpeech();
     const ch = dcCharacters[dcCurrentChar] || dcCharacters.tesla;
@@ -10225,6 +10308,14 @@ function dcToggleAudio() {
 }
 
 function dcSeekAudio(val) {
+    if (dcAudioPlayerMode === 'section') {
+        const sec = dcGetCurrentSectionItems();
+        const idx = Math.max(0, Math.min((parseInt(val, 10) || 1) - 1, sec.items.length - 1));
+        if (sec.items[idx]) {
+            dcJumpToIndex(sec.items[idx].globalIdx);
+        }
+        return;
+    }
     const audio = document.getElementById('daily-conv-audio');
     if (!audio) return;
     audio.currentTime = parseFloat(val) || 0;
@@ -10354,12 +10445,16 @@ function dcSwitchMode(mode) {
     dcStopAllSpeech();
     dcCurrentMode = mode;
     dcCurrentIndex = 0;
+    dcAudioPlayerMode = (mode === 'read') ? 'section' : 'mp3';
+    const audio = document.getElementById('daily-conv-audio');
+    if (mode === 'read' && audio && !audio.paused) audio.pause();
     const tabQA = document.getElementById('dc-tab-qa');
     const tabRead = document.getElementById('dc-tab-read');
     if (tabQA) tabQA.classList.toggle('active', mode === 'qa');
     if (tabRead) tabRead.classList.toggle('active', mode === 'read');
     dcRenderSectionButtons();
     dcRenderStage();
+    dcUpdatePlayerBoxUI();
 }
 
 function dcSetLang(lang) {
@@ -10406,17 +10501,23 @@ function dcRenderSectionButtons() {
             : `📑 展開口語跟讀分區＆綜合問答（${seen.length} 區）`;
     }
     const activeCat = list[dcCurrentIndex] ? list[dcCurrentIndex].cat : '';
-    btnWrap.innerHTML = seen.map(s => `
-        <button type="button" class="dc-sec-btn ${s.cat === activeCat ? 'active' : ''}" onclick="dcJumpToIndex(${s.firstIdx})">${s.cat}</button>
+    const compBtn = `<button type="button" class="dc-sec-btn ${dcAudioPlayerMode === 'mp3' ? 'active' : ''}" onclick="dcSelectComprehensiveAudio()">🎧 綜合簡易問答</button>`;
+    const catBtns = seen.map(s => `
+        <button type="button" class="dc-sec-btn ${(dcAudioPlayerMode === 'section' && s.cat === activeCat) ? 'active' : ''}" onclick="dcJumpToIndex(${s.firstIdx})">${s.cat}</button>
     `).join('');
+    btnWrap.innerHTML = compBtn + catBtns;
 }
 
 function dcJumpToIndex(idx) {
     dcStopAllSpeech();
+    const audio = document.getElementById('daily-conv-audio');
+    if (audio && !audio.paused) audio.pause();
+    dcAudioPlayerMode = 'section';
     const list = dcGetActiveList();
     dcCurrentIndex = Math.max(0, Math.min(idx, list.length - 1));
     dcRenderSectionButtons();
     dcRenderStage();
+    dcUpdatePlayerBoxUI();
 }
 
 function dcOnSliderChange(val) {
