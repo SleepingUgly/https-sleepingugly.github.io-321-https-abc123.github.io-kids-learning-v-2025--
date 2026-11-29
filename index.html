@@ -10056,33 +10056,37 @@ function dcStopTalkingAnim() {
 const dcCharacters = {
     tesla: {
         name: '特斯拉老師',
+        gender: 'male',
         base: 'teslaonlin.jpg',
         talk: 'teslaonlin_talk.jpg',
-        pitch: 0.92,
+        pitch: 0.9,
         greetZh: '哈囉！小朋友你好，我是特斯拉老師，我們一起來練習說話吧！',
         greetEn: 'Hello! I am Teacher Tesla. Let us practice speaking together!'
     },
     female: {
         name: '溫柔女老師',
+        gender: 'female',
         base: 'teacher_female.jpg',
         talk: 'teacher_female_talk.jpg',
-        pitch: 1.12,
+        pitch: 1.08,
         greetZh: '小朋友你好呀！我是溫柔女老師，今天也要開開心心學說話喔！',
         greetEn: 'Hello sweetie! Let us learn and speak happily today!'
     },
     boy: {
         name: '陽光小男生',
+        gender: 'boy',
         base: 'teacher_boy.jpg',
         talk: 'teacher_boy_talk.jpg',
-        pitch: 1.32,
+        pitch: 1.38,
         greetZh: '嗨！你好呀！我們一起來玩問答遊戲跟唸兒歌吧！',
         greetEn: 'Hi friend! Let us play speaking games together!'
     },
     girl: {
         name: '可愛小女生',
+        gender: 'girl',
         base: 'teacher_girl.jpg',
         talk: 'teacher_girl_talk.jpg',
-        pitch: 1.42,
+        pitch: 1.45,
         greetZh: '哈囉！很高興認識你，我們一起大聲開口練習說話吧！',
         greetEn: 'Hello! Nice to meet you, let us practice speaking aloud together!'
     }
@@ -10126,6 +10130,10 @@ function dcToggleAudio() {
     if (!audio) return;
     dcStopAllSpeech();
     if (audio.paused) {
+        // 原音檔 askq1.mp3 為特斯拉先生男聲錄音，自動切換回特斯拉老師避免女老師發男聲
+        if (dcCurrentChar !== 'tesla') {
+            dcSelectCharacter('tesla');
+        }
         audio.play().then(() => {
             if (playBtn) playBtn.textContent = '⏸️ 暫停原音';
         }).catch(e => console.log('Audio play error:', e));
@@ -10184,15 +10192,52 @@ function dcStopAllSpeech() {
     document.querySelectorAll('.dc-read-line.speaking-now').forEach(el => el.classList.remove('speaking-now'));
 }
 
+function dcPickVoice(lang, gender) {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    const isZh = lang.toLowerCase().startsWith('zh');
+    // 優先找該語系聲音
+    let pool = voices.filter(v => {
+        const vl = (v.lang || '').toLowerCase();
+        return isZh ? (vl.includes('zh-tw') || vl.includes('zh_tw') || vl.startsWith('zh')) : vl.startsWith('en');
+    });
+    if (isZh) {
+        const twPool = pool.filter(v => (v.lang || '').toLowerCase().includes('tw'));
+        if (twPool.length) pool = twPool;
+    }
+    if (!pool.length) return null;
+
+    const femaleKw = ['hsiaochen', 'hsiaoyu', 'yating', 'hanhan', 'mei-jia', 'ting-ting', 'xiaoxiao', 'xiaoyi', 'yaoyao', 'huihui', 'female', 'zira', 'aria', 'jenny', 'samantha', 'victoria', 'ava', 'susan', 'linda', 'google 國語'];
+    const maleKw   = ['yunjhe', 'zhiwei', 'danny', 'yunxi', 'yunjian', 'kangkang', 'male', 'david', 'guy', 'mark', 'alex', 'daniel', 'george'];
+
+    const matchBy = (list, kws) => list.find(v => {
+        const n = (v.name || '').toLowerCase();
+        return kws.some(k => n.includes(k));
+    });
+
+    if (gender === 'male') {
+        return matchBy(pool, maleKw) || pool[0];
+    }
+    // female / girl / boy（童聲用柔和女聲加高音調比低沉男聲自然很多）
+    return matchBy(pool, femaleKw) || pool.find(v => !maleKw.some(k => (v.name || '').toLowerCase().includes(k))) || pool[0];
+}
+
 function dcSpeakUtterance(text, lang, onEndCallback) {
     if (!('speechSynthesis' in window)) {
         if (onEndCallback) onEndCallback();
         return;
     }
+    const ch = dcCharacters[dcCurrentChar] || dcCharacters.tesla;
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang;
     utter.rate = dcSlowSpeed ? 0.72 : 0.9;
-    utter.pitch = (dcCharacters[dcCurrentChar] && dcCharacters[dcCurrentChar].pitch) ? dcCharacters[dcCurrentChar].pitch : 1.0;
+    utter.pitch = ch.pitch || 1.0;
+    const chosenVoice = dcPickVoice(lang, ch.gender || 'female');
+    if (chosenVoice) {
+        utter.voice = chosenVoice;
+    }
     utter.onstart = () => {
         dcStartTalkingAnim();
     };
