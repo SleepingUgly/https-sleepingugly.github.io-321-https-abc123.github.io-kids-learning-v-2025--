@@ -3013,6 +3013,101 @@
     padding: 16px 14px !important;
     box-shadow: 0 6px 18px rgba(255, 87, 51, 0.12) !important;
 }
+/* 🎭 特斯拉先生動態說話肖像舞台 */
+.dc-avatar-stage {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    border: 2.5px solid #f3c4ba;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    background: #2b2623;
+}
+.dc-avatar-stage.is-talking {
+    border-color: #ff6b4a;
+    box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.25), 0 6px 18px rgba(255, 87, 51, 0.28);
+}
+.dc-avatar-inner {
+    position: relative;
+    width: 100%;
+    transform-origin: center 55%;
+    animation: dcIdleBreathe 5.5s ease-in-out infinite;
+    will-change: transform;
+}
+.dc-avatar-stage.is-talking .dc-avatar-inner {
+    animation: dcTalkSway 0.85s ease-in-out infinite;
+}
+.dc-avatar-base {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+}
+.dc-avatar-talk {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.07s ease-in-out;
+    pointer-events: none;
+    user-select: none;
+}
+.dc-talk-badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(255, 87, 51, 0.92);
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.dc-avatar-stage.is-talking .dc-talk-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+.dc-wave-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+}
+.dc-wave-bars span {
+    width: 2.5px;
+    background: #fff3b0;
+    border-radius: 2px;
+    animation: dcWaveBar 0.45s ease-in-out infinite alternate;
+}
+.dc-wave-bars span:nth-child(2) { animation-delay: 0.12s; }
+.dc-wave-bars span:nth-child(3) { animation-delay: 0.24s; }
+.dc-wave-bars span:nth-child(4) { animation-delay: 0.08s; }
+@keyframes dcWaveBar {
+    0% { height: 3px; }
+    100% { height: 11px; }
+}
+@keyframes dcIdleBreathe {
+    0%, 100% { transform: scale(1.0) translateY(0px) rotate(0deg); }
+    50% { transform: scale(1.022) translateY(-1.5px) rotate(0.35deg); }
+}
+@keyframes dcTalkSway {
+    0%, 100% { transform: scale(1.02) translateY(0px) rotate(-0.5deg); }
+    35% { transform: scale(1.032) translateY(-2px) rotate(0.6deg); }
+    70% { transform: scale(1.024) translateY(0.5px) rotate(-0.3deg); }
+}
 .daily-conv-audio-box {
     background: #ffffff;
     border: 2px solid #f3c4ba;
@@ -3495,7 +3590,17 @@
         💬 我說你答 · 🎤 照著我唸 · 培養口語表達力
     </p>
 
-    <img src="teslaonlin.jpg" alt="一位穿西裝的卡通男士與孩子們" style="max-width: 100%; height: auto; display: block; margin-bottom: 12px; border-radius: 12px;">
+    <!-- 🎭 動態說話肖像 (點擊可打招呼，播音與朗讀時自動開嘴講話) -->
+    <div class="dc-avatar-stage" id="dc-avatar-stage" onclick="dcAvatarGreet()" title="點擊特斯拉先生，讓他張嘴跟你說話喔！">
+        <div class="dc-avatar-inner">
+            <img src="teslaonlin.jpg" alt="特斯拉先生與白鴿" class="dc-avatar-base">
+            <img src="teslaonlin_talk.jpg" alt="特斯拉先生開口說話" class="dc-avatar-talk" id="dc-avatar-talk-img">
+        </div>
+        <div class="dc-talk-badge">
+            <span class="dc-wave-bars"><span></span><span></span><span></span><span></span></span>
+            <span>說話中</span>
+        </div>
+    </div>
 
     <!-- 🎵 寬版自訂音訊播放器 (原本 askq1.mp3 伸縮進度 bar 升級版) -->
     <div class="daily-conv-audio-box">
@@ -9759,9 +9864,66 @@ function initDailyConvAudio() {
         }
     });
 
+    audio.addEventListener('play', () => {
+        if (playBtn) playBtn.textContent = '⏸️ 暫停原音';
+        dcStartTalkingAnim();
+    });
+
+    audio.addEventListener('pause', () => {
+        if (playBtn) playBtn.textContent = '▶️ 播放原音';
+        dcStopTalkingAnim();
+    });
+
     audio.addEventListener('ended', () => {
         if (playBtn) playBtn.textContent = '▶️ 播放原音';
+        dcStopTalkingAnim();
     });
+}
+
+let dcLipSyncTimer = null;
+let dcIsTalkingNow = false;
+
+function dcStartTalkingAnim() {
+    const stage = document.getElementById('dc-avatar-stage');
+    const talkImg = document.getElementById('dc-avatar-talk-img');
+    if (stage) stage.classList.add('is-talking');
+    if (dcIsTalkingNow) return;
+    dcIsTalkingNow = true;
+
+    const mouthPattern = [0.98, 0.25, 0.85, 0.05, 1.0, 0.45, 0.9, 0.0, 0.78, 0.15];
+    let step = 0;
+
+    const pulseMouth = () => {
+        if (!dcIsTalkingNow) return;
+        if (talkImg) {
+            talkImg.style.opacity = String(mouthPattern[step % mouthPattern.length]);
+        }
+        step++;
+        const nextMs = 95 + Math.floor(Math.random() * 90);
+        dcLipSyncTimer = setTimeout(pulseMouth, nextMs);
+    };
+    pulseMouth();
+}
+
+function dcStopTalkingAnim() {
+    dcIsTalkingNow = false;
+    if (dcLipSyncTimer) {
+        clearTimeout(dcLipSyncTimer);
+        dcLipSyncTimer = null;
+    }
+    const stage = document.getElementById('dc-avatar-stage');
+    const talkImg = document.getElementById('dc-avatar-talk-img');
+    if (stage) stage.classList.remove('is-talking');
+    if (talkImg) talkImg.style.opacity = '0';
+}
+
+function dcAvatarGreet() {
+    const audio = document.getElementById('daily-conv-audio');
+    if (audio && !audio.paused) {
+        audio.pause();
+    }
+    dcStopAllSpeech();
+    dcSpeakPair('哈囉！小朋友你好，我們一起來練習說話吧！', 'Hello! Let us practice speaking together!');
 }
 
 function dcToggleAudio() {
@@ -9819,6 +9981,10 @@ function dcStopAllSpeech() {
     if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
     }
+    const audio = document.getElementById('daily-conv-audio');
+    if (!audio || audio.paused) {
+        dcStopTalkingAnim();
+    }
     const statusBanner = document.getElementById('dc-status-banner');
     if (statusBanner) statusBanner.style.display = 'none';
     document.querySelectorAll('.dc-read-line.speaking-now').forEach(el => el.classList.remove('speaking-now'));
@@ -9832,12 +9998,18 @@ function dcSpeakUtterance(text, lang, onEndCallback) {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang;
     utter.rate = dcSlowSpeed ? 0.72 : 0.9;
+    utter.onstart = () => {
+        dcStartTalkingAnim();
+    };
     utter.onend = () => {
+        dcStopTalkingAnim();
         if (onEndCallback) onEndCallback();
     };
     utter.onerror = () => {
+        dcStopTalkingAnim();
         if (onEndCallback) onEndCallback();
     };
+    dcStartTalkingAnim();
     window.speechSynthesis.speak(utter);
 }
 
