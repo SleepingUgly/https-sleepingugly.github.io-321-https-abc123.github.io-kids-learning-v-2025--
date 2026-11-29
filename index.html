@@ -3013,6 +3013,35 @@
     padding: 16px 14px !important;
     box-shadow: 0 6px 18px rgba(255, 87, 51, 0.12) !important;
 }
+/* 🎭 角色切換列 (特斯拉 / 女老師 / 小男生 / 小女生) */
+.dc-char-picker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+}
+.dc-char-btn {
+    padding: 6px 2px;
+    border-radius: 10px;
+    border: 1.5px solid #e6b8ae;
+    background: #ffffff;
+    color: #6b4c46;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+    transition: all 0.15s;
+}
+.dc-char-btn:hover {
+    background: #fff0ec;
+}
+.dc-char-btn.active {
+    background: linear-gradient(135deg, #ff6b4a, #e64a2e);
+    color: #ffffff;
+    border-color: #d63d22;
+    box-shadow: 0 2px 6px rgba(230, 74, 46, 0.25);
+}
 /* 🎭 特斯拉先生動態說話肖像舞台 */
 .dc-avatar-stage {
     position: relative;
@@ -3600,11 +3629,19 @@
         💬 我說你答 · 🎤 照著我唸 · 培養口語表達力
     </p>
 
+    <!-- 🎭 切換說話老師 / 小夥伴 -->
+    <div class="dc-char-picker" id="dc-char-picker">
+        <button type="button" class="dc-char-btn active" id="dc-char-tesla" onclick="dcSelectCharacter('tesla')">🎩<br>特斯拉</button>
+        <button type="button" class="dc-char-btn" id="dc-char-female" onclick="dcSelectCharacter('female')">👩‍🏫<br>女老師</button>
+        <button type="button" class="dc-char-btn" id="dc-char-boy" onclick="dcSelectCharacter('boy')">👦<br>小男生</button>
+        <button type="button" class="dc-char-btn" id="dc-char-girl" onclick="dcSelectCharacter('girl')">👧<br>小女生</button>
+    </div>
+
     <!-- 🎭 動態說話肖像 (點擊可打招呼，播音與朗讀時自動開嘴講話) -->
-    <div class="dc-avatar-stage" id="dc-avatar-stage" onclick="dcAvatarGreet()" title="點擊特斯拉先生，讓他張嘴跟你說話喔！">
+    <div class="dc-avatar-stage" id="dc-avatar-stage" onclick="dcAvatarGreet()" title="點擊人物，讓他們張嘴跟你打招呼喔！">
         <div class="dc-avatar-inner">
-            <img src="teslaonlin.jpg" alt="特斯拉先生與白鴿" class="dc-avatar-base">
-            <img src="teslaonlin_talk.jpg" alt="特斯拉先生開口說話" class="dc-avatar-talk" id="dc-avatar-talk-img">
+            <img src="teslaonlin.jpg" alt="特斯拉先生與白鴿" class="dc-avatar-base" id="dc-avatar-base-img">
+            <img src="teslaonlin_talk.jpg" alt="開口說話" class="dc-avatar-talk" id="dc-avatar-talk-img">
         </div>
         <div class="dc-talk-badge">
             <span class="dc-wave-bars"><span></span><span></span><span></span><span></span></span>
@@ -10016,13 +10053,71 @@ function dcStopTalkingAnim() {
     if (talkImg) talkImg.style.opacity = '0';
 }
 
+const dcCharacters = {
+    tesla: {
+        name: '特斯拉老師',
+        base: 'teslaonlin.jpg',
+        talk: 'teslaonlin_talk.jpg',
+        pitch: 0.92,
+        greetZh: '哈囉！小朋友你好，我是特斯拉老師，我們一起來練習說話吧！',
+        greetEn: 'Hello! I am Teacher Tesla. Let us practice speaking together!'
+    },
+    female: {
+        name: '溫柔女老師',
+        base: 'teacher_female.jpg',
+        talk: 'teacher_female_talk.jpg',
+        pitch: 1.12,
+        greetZh: '小朋友你好呀！我是溫柔女老師，今天也要開開心心學說話喔！',
+        greetEn: 'Hello sweetie! Let us learn and speak happily today!'
+    },
+    boy: {
+        name: '陽光小男生',
+        base: 'teacher_boy.jpg',
+        talk: 'teacher_boy_talk.jpg',
+        pitch: 1.32,
+        greetZh: '嗨！你好呀！我們一起來玩問答遊戲跟唸兒歌吧！',
+        greetEn: 'Hi friend! Let us play speaking games together!'
+    },
+    girl: {
+        name: '可愛小女生',
+        base: 'teacher_girl.jpg',
+        talk: 'teacher_girl_talk.jpg',
+        pitch: 1.42,
+        greetZh: '哈囉！很高興認識你，我們一起大聲開口練習說話吧！',
+        greetEn: 'Hello! Nice to meet you, let us practice speaking aloud together!'
+    }
+};
+
+let dcCurrentChar = 'tesla';
+
+function dcSelectCharacter(charKey) {
+    if (!dcCharacters[charKey]) return;
+    dcCurrentChar = charKey;
+    const ch = dcCharacters[charKey];
+    const baseImg = document.getElementById('dc-avatar-base-img');
+    const talkImg = document.getElementById('dc-avatar-talk-img');
+    if (baseImg) {
+        baseImg.src = ch.base;
+        baseImg.alt = ch.name;
+    }
+    if (talkImg) {
+        talkImg.src = ch.talk;
+        talkImg.alt = ch.name + '開口說話';
+    }
+    Object.keys(dcCharacters).forEach(k => {
+        const b = document.getElementById(`dc-char-${k}`);
+        if (b) b.classList.toggle('active', k === charKey);
+    });
+}
+
 function dcAvatarGreet() {
     const audio = document.getElementById('daily-conv-audio');
     if (audio && !audio.paused) {
         audio.pause();
     }
     dcStopAllSpeech();
-    dcSpeakPair('哈囉！小朋友你好，我們一起來練習說話吧！', 'Hello! Let us practice speaking together!');
+    const ch = dcCharacters[dcCurrentChar] || dcCharacters.tesla;
+    dcSpeakPair(ch.greetZh, ch.greetEn);
 }
 
 function dcToggleAudio() {
@@ -10097,6 +10192,7 @@ function dcSpeakUtterance(text, lang, onEndCallback) {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang;
     utter.rate = dcSlowSpeed ? 0.72 : 0.9;
+    utter.pitch = (dcCharacters[dcCurrentChar] && dcCharacters[dcCurrentChar].pitch) ? dcCharacters[dcCurrentChar].pitch : 1.0;
     utter.onstart = () => {
         dcStartTalkingAnim();
     };
