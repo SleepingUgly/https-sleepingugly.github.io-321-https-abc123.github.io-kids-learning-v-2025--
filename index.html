@@ -3235,32 +3235,53 @@
     border-color: #d63d22;
     box-shadow: 0 3px 10px rgba(230, 74, 46, 0.28);
 }
-.dc-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
+.dc-text-zone-badge {
+    display: inline-block;
+    background: #fff0ec;
+    color: #c0392b;
+    border: 1.5px solid #f2b8ac;
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
 }
-.dc-pill-group {
-    display: flex;
+.dc-toolbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 4px;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
 }
 .dc-pill-btn {
-    padding: 4px 8px;
+    padding: 5px 2px;
     border-radius: 999px;
     border: 1.5px solid #dfb5ac;
     background: #ffffff;
     color: #6b4c46;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
 }
 .dc-pill-btn.active {
     background: #5a6b5c;
     color: #ffffff;
     border-color: #415243;
+}
+.dc-audio-section-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #c0392b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 .dc-drawer-toggle {
     width: 100%;
@@ -3633,9 +3654,20 @@
 
 <div class="quiz-wrapper daily-conv-card" id="daily-conv-module">
     <h2>🗣️ 日常生活會話應答</h2>
-    <p style="text-align:center; font-size:12.5px; color:#7d534a; font-weight:800; margin:-6px 0 10px;">
+    <div style="text-align:center; margin-top:-4px;">
+        <span class="dc-text-zone-badge">📝 文字對照區</span>
+    </div>
+    <p style="text-align:center; font-size:12.5px; color:#7d534a; font-weight:800; margin:0 0 8px;">
         💬 我說你答 · 🎤 照著我唸 · 培養口語表達力
     </p>
+
+    <!-- 語言與語速工具列（單行整理於副標題下方） -->
+    <div class="dc-toolbar">
+        <button type="button" class="dc-pill-btn active" id="dc-lang-both" onclick="dcSetLang('both')">🌐 雙語</button>
+        <button type="button" class="dc-pill-btn" id="dc-lang-zh" onclick="dcSetLang('zh')">🇹🇼 中文</button>
+        <button type="button" class="dc-pill-btn" id="dc-lang-en" onclick="dcSetLang('en')">🇬🇧 EN</button>
+        <button type="button" class="dc-pill-btn" id="dc-speed-btn" onclick="dcToggleSpeechSpeed()">🐢 慢速</button>
+    </div>
 
     <!-- 🎭 切換說話老師 / 小夥伴 -->
     <div class="dc-char-picker" id="dc-char-picker">
@@ -3660,22 +3692,6 @@
         </div>
     </div>
 
-    <!-- 🎵 寬版自訂音訊播放器 (原本 askq1.mp3 伸縮進度 bar 升級版) -->
-    <div class="daily-conv-audio-box">
-        <audio id="daily-conv-audio" preload="metadata" style="display:none;">
-            <source src="askq1.mp3" type="audio/mpeg">
-        </audio>
-        <div class="daily-conv-audio-top">
-            <button type="button" class="dc-play-btn" id="dc-audio-play-btn" onclick="dcToggleAudio()">▶️ 播放原音</button>
-            <span class="dc-time-text" id="dc-audio-time">0:00 / 6:07</span>
-            <div style="display:flex; gap:4px;">
-                <button type="button" class="dc-mini-ctrl" id="dc-audio-rate-btn" onclick="dcToggleAudioRate()" title="切換播放速度">1.0x</button>
-                <button type="button" class="dc-mini-ctrl" id="dc-audio-mute-btn" onclick="dcToggleAudioMute()" title="靜音開關">🔊</button>
-            </div>
-        </div>
-        <input type="range" id="dc-audio-seek" class="dc-seek-bar" min="0" max="100" value="0" step="0.1" oninput="dcSeekAudio(this.value)">
-    </div>
-
     <!-- 🌟 兩大模式切換：我問你答 vs 照著我唸 -->
     <div class="dc-mode-tabs">
         <button type="button" class="dc-mode-tab active" id="dc-tab-qa" onclick="dcSwitchMode('qa')">
@@ -3686,23 +3702,30 @@
         </button>
     </div>
 
-    <!-- 語言與語速工具列 -->
-    <div class="dc-toolbar">
-        <div class="dc-pill-group">
-            <button type="button" class="dc-pill-btn active" id="dc-lang-both" onclick="dcSetLang('both')">🌐 雙語</button>
-            <button type="button" class="dc-pill-btn" id="dc-lang-zh" onclick="dcSetLang('zh')">🇹🇼 中文</button>
-            <button type="button" class="dc-pill-btn" id="dc-lang-en" onclick="dcSetLang('en')">🇬🇧 EN</button>
-        </div>
-        <button type="button" class="dc-pill-btn" id="dc-speed-btn" onclick="dcToggleSpeechSpeed()">🐢 慢速跟讀</button>
-    </div>
-
-    <!-- 📑 分區折疊伸縮抽屜 (伸縮 bar) -->
+    <!-- 📑 分區折疊伸縮抽屜 (內含主題分區按鈕 + 綜合簡易問答原音播放器) -->
     <button type="button" class="dc-drawer-toggle" id="dc-drawer-toggle-btn" onclick="dcToggleSectionDrawer()">
-        <span id="dc-drawer-label">📑 展開主題分區（點選快速切換）</span>
+        <span id="dc-drawer-label">📑 展開主題分區＆綜合簡易問答</span>
         <span id="dc-drawer-arrow">▼</span>
     </button>
     <div class="dc-section-drawer" id="dc-section-drawer">
+        <!-- 🎵 綜合簡易問答（原音播放器整理進分區抽屜內） -->
+        <div class="daily-conv-audio-box" style="margin-bottom:8px;">
+            <div class="dc-audio-section-label">🎧 綜合簡易問答</div>
+            <audio id="daily-conv-audio" preload="metadata" style="display:none;">
+                <source src="askq1.mp3" type="audio/mpeg">
+            </audio>
+            <div class="daily-conv-audio-top">
+                <button type="button" class="dc-play-btn" id="dc-audio-play-btn" onclick="dcToggleAudio()">▶️ 播放原音</button>
+                <span class="dc-time-text" id="dc-audio-time">0:00 / 6:07</span>
+                <div style="display:flex; gap:4px;">
+                    <button type="button" class="dc-mini-ctrl" id="dc-audio-rate-btn" onclick="dcToggleAudioRate()" title="切換播放速度">1.0x</button>
+                    <button type="button" class="dc-mini-ctrl" id="dc-audio-mute-btn" onclick="dcToggleAudioMute()" title="靜音開關">🔊</button>
+                </div>
+            </div>
+            <input type="range" id="dc-audio-seek" class="dc-seek-bar" min="0" max="100" value="0" step="0.1" oninput="dcSeekAudio(this.value)">
+        </div>
         <!-- JS 動態生成各分區按鈕 -->
+        <div id="dc-section-buttons" style="display:flex; flex-wrap:wrap; gap:6px; width:100%;"></div>
     </div>
 
     <!-- 🎚️ 滑動快速選句伸縮 bar -->
@@ -10353,7 +10376,7 @@ function dcToggleSpeechSpeed() {
     const btn = document.getElementById('dc-speed-btn');
     if (btn) {
         btn.classList.toggle('active', dcSlowSpeed);
-        btn.textContent = dcSlowSpeed ? '🐢 慢速跟讀中' : '🐢 慢速跟讀';
+        btn.textContent = dcSlowSpeed ? '🐢 慢速中' : '🐢 慢速';
     }
 }
 
@@ -10366,9 +10389,9 @@ function dcToggleSectionDrawer() {
 }
 
 function dcRenderSectionButtons() {
-    const drawer = document.getElementById('dc-section-drawer');
+    const btnWrap = document.getElementById('dc-section-buttons');
     const label = document.getElementById('dc-drawer-label');
-    if (!drawer) return;
+    if (!btnWrap) return;
     const list = dcGetActiveList();
     const seen = [];
     list.forEach((item, idx) => {
@@ -10378,11 +10401,11 @@ function dcRenderSectionButtons() {
     });
     if (label) {
         label.textContent = dcCurrentMode === 'qa'
-            ? `📑 展開生活會話分區（${seen.length} 大區 / ${list.length} 題）`
-            : `📑 展開口語跟讀分區（${seen.length} 大區 / ${list.length} 篇）`;
+            ? `📑 展開主題分區＆綜合簡易問答（${seen.length} 區）`
+            : `📑 展開口語跟讀分區＆綜合問答（${seen.length} 區）`;
     }
     const activeCat = list[dcCurrentIndex] ? list[dcCurrentIndex].cat : '';
-    drawer.innerHTML = seen.map(s => `
+    btnWrap.innerHTML = seen.map(s => `
         <button type="button" class="dc-sec-btn ${s.cat === activeCat ? 'active' : ''}" onclick="dcJumpToIndex(${s.firstIdx})">${s.cat}</button>
     `).join('');
 }
