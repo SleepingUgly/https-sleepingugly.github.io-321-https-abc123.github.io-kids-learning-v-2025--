@@ -3286,12 +3286,12 @@
 }
 .dc-drawer-toggle {
     width: 100%;
-    padding: 9px 12px;
+    padding: 8px 10px;
     border-radius: 12px;
     border: 2px solid #e6b8ae;
     background: #ffe8e3;
     color: #5c332b;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
     display: flex;
@@ -3299,6 +3299,7 @@
     align-items: center;
     margin-bottom: 8px;
     text-align: left;
+    white-space: nowrap;
 }
 .dc-section-drawer {
     display: none;
@@ -3979,8 +3980,14 @@
     <!-- 標題 (中英文切換時連動) -->
     <h2 id="bilingual-quiz-title">⭐ 語文練習基礎 🌈</h2>
 
-    <!-- 關卡選擇器 (中文: 幼兒園小/中/大班，英文: Preschool/Pre-K/Kindergarten) -->
-    <div id="bilingual-stage-selectors" class="stage-selectors"></div>
+    <!-- 關卡選擇器（伸縮抽屜：幼兒園小/中/大班 + 國小 1～6 年級，未來可擴充至國中三年級） -->
+    <div style="margin: 8px auto 14px; max-width: 560px;">
+        <button type="button" id="bilingual-stage-drawer-btn" onclick="toggleBilingualStageDrawer()" style="width: 100%; padding: 10px 16px; font-size: 16px; font-weight: 900; color: #b84b00; background: linear-gradient(135deg, #fff3cd, #ffe4a3); border: 2.5px solid #f39c12; border-radius: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 10px rgba(243, 156, 18, 0.2); transition: all 0.2s;">
+            <span id="bilingual-stage-drawer-label">🎓 目前程度：幼兒園小班（點擊切換年級）</span>
+            <span id="bilingual-stage-drawer-arrow" style="font-size: 14px; margin-left: 8px;">▼</span>
+        </button>
+        <div id="bilingual-stage-selectors" class="stage-selectors" style="display: none; margin-top: 10px; padding: 12px; background: #fffdf5; border: 2px dashed #f39c12; border-radius: 16px;"></div>
+    </div>
 
     <!-- 題目顯示容器 -->
     <div id="bilingual-game-container" class="question-container"></div>
@@ -6767,9 +6774,21 @@ console.log('%c美景輪播已啟動～今天也要被可愛動物治癒喔❤�
         }
     }
 
+    let isBilingualStageDrawerOpen = false;
+    function toggleBilingualStageDrawer(forceState) {
+        isBilingualStageDrawerOpen = (typeof forceState === 'boolean') ? forceState : !isBilingualStageDrawerOpen;
+        const panel = document.getElementById('bilingual-stage-selectors');
+        const arrow = document.getElementById('bilingual-stage-drawer-arrow');
+        if (panel) panel.style.display = isBilingualStageDrawerOpen ? 'flex' : 'none';
+        if (arrow) arrow.textContent = isBilingualStageDrawerOpen ? '▲' : '▼';
+    }
+    window.toggleBilingualStageDrawer = toggleBilingualStageDrawer;
+
     // ── 中文題庫邏輯 (支援幼兒園小/中/大班 + 外部模組國小1-6年級，未來可擴充至國中三年級) ──
     function renderZhStageSelectors() {
         const stageSelectors = document.getElementById('bilingual-stage-selectors');
+        const drawerLabel = document.getElementById('bilingual-stage-drawer-label');
+        if (drawerLabel) drawerLabel.textContent = `🎓 目前程度：${currentZhStage}（點擊切換年級）`;
         const baseStages = ['幼兒園小班', '幼兒園中班', '幼兒園大班'];
         const extraStages = Array.isArray(window.EXTRA_ZH_STAGES) ? window.EXTRA_ZH_STAGES : [];
         const stages = [...baseStages, ...extraStages];
@@ -6783,6 +6802,7 @@ console.log('%c美景輪播已啟動～今天也要被可愛動物治癒喔❤�
             button.onclick = () => {
                 currentZhStage = stage;
                 renderZhStageSelectors();
+                toggleBilingualStageDrawer(false);
                 startNewZhQuiz();
             };
             stageSelectors.appendChild(button);
@@ -6899,6 +6919,8 @@ console.log('%c美景輪播已啟動～今天也要被可愛動物治癒喔❤�
     // ── 英文題庫邏輯 (支援 Preschool~Kindergarten + 外部模組 Grade 1~6) ──
     function renderEnStageSelectors() {
         const stageSelectors = document.getElementById('bilingual-stage-selectors');
+        const drawerLabel = document.getElementById('bilingual-stage-drawer-label');
+        if (drawerLabel) drawerLabel.textContent = `🎓 Level: ${currentEnStage} (Click to Change)`;
         const baseStages = ['Preschool', 'Pre-K', 'Kindergarten'];
         const extraStages = Array.isArray(window.EXTRA_EN_STAGES) ? window.EXTRA_EN_STAGES : [];
         const stages = [...baseStages, ...extraStages];
@@ -6912,6 +6934,7 @@ console.log('%c美景輪播已啟動～今天也要被可愛動物治癒喔❤�
             button.onclick = () => {
                 currentEnStage = stage;
                 renderEnStageSelectors();
+                toggleBilingualStageDrawer(false);
                 startNewEnQuiz();
             };
             stageSelectors.appendChild(button);
@@ -10512,8 +10535,8 @@ function dcRenderSectionButtons() {
     });
     if (label) {
         label.textContent = dcCurrentMode === 'qa'
-            ? `📑 展開主題分區＆綜合簡易問答（${seen.length} 區）`
-            : `📑 展開口語跟讀分區＆綜合問答（${seen.length} 區）`;
+            ? '📑 展開主題分區＆綜合簡易問答'
+            : '📑 展開口語跟讀分區＆綜合問答';
     }
     const activeCat = list[dcCurrentIndex] ? list[dcCurrentIndex].cat : '';
     const compBtn = `<button type="button" class="dc-sec-btn ${dcAudioPlayerMode === 'mp3' ? 'active' : ''}" onclick="dcSelectComprehensiveAudio()">🎧 綜合簡易問答</button>`;
