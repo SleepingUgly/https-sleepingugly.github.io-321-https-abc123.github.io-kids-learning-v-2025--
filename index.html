@@ -3004,6 +3004,341 @@
     font-weight: 900;
     display: none;
 }
+
+/* ========= 🗣️ 日常生活會話應答 & 口語跟讀專區 (方案 D 完整版) ========= */
+.daily-conv-card {
+    background: linear-gradient(180deg, #fff5f3 0%, #fce8e4 100%) !important;
+    border: 2.5px solid #f5c2b8 !important;
+    border-radius: 18px !important;
+    padding: 16px 14px !important;
+    box-shadow: 0 6px 18px rgba(255, 87, 51, 0.12) !important;
+}
+.daily-conv-audio-box {
+    background: #ffffff;
+    border: 2px solid #f3c4ba;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.daily-conv-audio-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.dc-play-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #ff6b4a, #e64a2e);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(230, 74, 46, 0.28);
+    transition: transform 0.15s;
+    flex-shrink: 0;
+}
+.dc-play-btn:active {
+    transform: scale(0.95);
+}
+.dc-time-text {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #6b4c46;
+    font-variant-numeric: tabular-nums;
+}
+.dc-mini-ctrl {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1.5px solid #e6b8ae;
+    background: #fff8f6;
+    color: #7d4a3f;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.dc-seek-bar {
+    width: 100%;
+    height: 10px;
+    cursor: pointer;
+    accent-color: #ff5733;
+    display: block;
+    margin: 4px 0 2px;
+}
+.dc-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.dc-mode-tab {
+    padding: 9px 6px;
+    border-radius: 12px;
+    border: 2px solid #e6b8ae;
+    background: #ffffff;
+    color: #7d4a3f;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+    transition: all 0.2s;
+}
+.dc-mode-tab.active {
+    background: linear-gradient(135deg, #ff6b4a, #e64a2e);
+    color: #ffffff;
+    border-color: #d63d22;
+    box-shadow: 0 3px 10px rgba(230, 74, 46, 0.28);
+}
+.dc-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.dc-pill-group {
+    display: flex;
+    gap: 4px;
+}
+.dc-pill-btn {
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #dfb5ac;
+    background: #ffffff;
+    color: #6b4c46;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.dc-pill-btn.active {
+    background: #5a6b5c;
+    color: #ffffff;
+    border-color: #415243;
+}
+.dc-drawer-toggle {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 2px solid #e6b8ae;
+    background: #ffe8e3;
+    color: #5c332b;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    text-align: left;
+}
+.dc-section-drawer {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    border: 2px dashed #e6b8ae;
+    border-radius: 12px;
+}
+.dc-section-drawer.open {
+    display: flex;
+}
+.dc-sec-btn {
+    padding: 6px 9px;
+    border-radius: 10px;
+    border: 1.5px solid #e8c5bd;
+    background: #fff9f7;
+    color: #5c332b;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.dc-sec-btn.active {
+    background: #ff5733;
+    color: #ffffff;
+    border-color: #d94121;
+}
+.dc-slider-wrap {
+    background: #ffeae5;
+    border: 1.5px solid #ebbdb3;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+}
+.dc-slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #5c332b;
+}
+.dc-slider-badge {
+    background: #ffffff;
+    border: 1px solid #e2b4aa;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    color: #c0392b;
+}
+.dc-stage-card {
+    background: #ffffff;
+    border: 2px solid #f2c4ba;
+    border-radius: 16px;
+    padding: 14px 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(255, 87, 51, 0.08);
+}
+.dc-stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.dc-cat-badge {
+    background: #fff0ec;
+    color: #d94121;
+    border: 1px solid #f7c5ba;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 900;
+}
+.dc-num-badge {
+    font-size: 12px;
+    font-weight: 900;
+    color: #8c6a63;
+}
+.dc-role-box {
+    border-radius: 12px;
+    padding: 10px 11px;
+    margin-bottom: 8px;
+}
+.dc-role-ask {
+    background: #fff6e8;
+    border: 1.5px solid #f7d399;
+}
+.dc-role-ans {
+    background: #eefaf1;
+    border: 1.5px solid #a8dfb6;
+}
+.dc-role-label {
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.dc-zh-text {
+    font-size: 17px;
+    font-weight: 900;
+    color: #2d2420;
+    line-height: 1.45;
+}
+.dc-en-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b5b55;
+    margin-top: 3px;
+    line-height: 1.35;
+}
+.dc-speak-mini {
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #3d312e;
+}
+.dc-interact-btn {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 6px 0 8px;
+    box-shadow: 0 3px 8px rgba(39, 174, 96, 0.25);
+}
+.dc-status-banner {
+    display: none;
+    text-align: center;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: #fff3cd;
+    border: 1.5px solid #ffe08a;
+    color: #856404;
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+.dc-read-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #b83b22;
+    text-align: center;
+    margin-bottom: 4px;
+}
+.dc-read-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: #7d5f58;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.dc-read-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.dc-read-line {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #fffaf8;
+    border: 1.5px solid #f3d5ce;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.dc-read-line.speaking-now {
+    background: #fff0c2;
+    border-color: #f39c12;
+    transform: scale(1.02);
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.25);
+}
+.dc-nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+}
+.dc-nav-btn {
+    padding: 8px 4px;
+    border-radius: 11px;
+    border: 2px solid #e4b4aa;
+    background: #ffffff;
+    color: #5c332b;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+}
+.dc-nav-btn:hover {
+    background: #fff0ec;
+}
 </style></head>
 
 
@@ -3154,16 +3489,79 @@
 
 
 
-<div class="quiz-wrapper">
-    <h2>日常生活會話應答</h2>
-    
-    <img src="teslaonlin.jpg" alt="一位穿西裝的卡通男士與孩子們" style="max-width: 100%; height: auto; display: block; margin-bottom: 15px;">
-    
-    <audio controls>
-        <source src="askq1.mp3" type="audio/mpeg">
-        您的瀏覽器不支援 audio 元素。
-    </audio>
-    
+<div class="quiz-wrapper daily-conv-card" id="daily-conv-module">
+    <h2>🗣️ 日常生活會話應答</h2>
+    <p style="text-align:center; font-size:12.5px; color:#7d534a; font-weight:800; margin:-6px 0 10px;">
+        💬 我說你答 · 🎤 照著我唸 · 培養口語表達力
+    </p>
+
+    <img src="teslaonlin.jpg" alt="一位穿西裝的卡通男士與孩子們" style="max-width: 100%; height: auto; display: block; margin-bottom: 12px; border-radius: 12px;">
+
+    <!-- 🎵 寬版自訂音訊播放器 (原本 askq1.mp3 伸縮進度 bar 升級版) -->
+    <div class="daily-conv-audio-box">
+        <audio id="daily-conv-audio" preload="metadata" style="display:none;">
+            <source src="askq1.mp3" type="audio/mpeg">
+        </audio>
+        <div class="daily-conv-audio-top">
+            <button type="button" class="dc-play-btn" id="dc-audio-play-btn" onclick="dcToggleAudio()">▶️ 播放原音</button>
+            <span class="dc-time-text" id="dc-audio-time">0:00 / 6:07</span>
+            <div style="display:flex; gap:4px;">
+                <button type="button" class="dc-mini-ctrl" id="dc-audio-rate-btn" onclick="dcToggleAudioRate()" title="切換播放速度">1.0x</button>
+                <button type="button" class="dc-mini-ctrl" id="dc-audio-mute-btn" onclick="dcToggleAudioMute()" title="靜音開關">🔊</button>
+            </div>
+        </div>
+        <input type="range" id="dc-audio-seek" class="dc-seek-bar" min="0" max="100" value="0" step="0.1" oninput="dcSeekAudio(this.value)">
+    </div>
+
+    <!-- 🌟 兩大模式切換：我問你答 vs 照著我唸 -->
+    <div class="dc-mode-tabs">
+        <button type="button" class="dc-mode-tab active" id="dc-tab-qa" onclick="dcSwitchMode('qa')">
+            💬 我問你答<br><span style="font-size:11px; opacity:0.9;">生活會話應答</span>
+        </button>
+        <button type="button" class="dc-mode-tab" id="dc-tab-read" onclick="dcSwitchMode('read')">
+            🎤 照著我唸<br><span style="font-size:11px; opacity:0.9;">詩詞兒歌口語</span>
+        </button>
+    </div>
+
+    <!-- 語言與語速工具列 -->
+    <div class="dc-toolbar">
+        <div class="dc-pill-group">
+            <button type="button" class="dc-pill-btn active" id="dc-lang-both" onclick="dcSetLang('both')">🌐 雙語</button>
+            <button type="button" class="dc-pill-btn" id="dc-lang-zh" onclick="dcSetLang('zh')">🇹🇼 中文</button>
+            <button type="button" class="dc-pill-btn" id="dc-lang-en" onclick="dcSetLang('en')">🇬🇧 EN</button>
+        </div>
+        <button type="button" class="dc-pill-btn" id="dc-speed-btn" onclick="dcToggleSpeechSpeed()">🐢 慢速跟讀</button>
+    </div>
+
+    <!-- 📑 分區折疊伸縮抽屜 (伸縮 bar) -->
+    <button type="button" class="dc-drawer-toggle" id="dc-drawer-toggle-btn" onclick="dcToggleSectionDrawer()">
+        <span id="dc-drawer-label">📑 展開主題分區（點選快速切換）</span>
+        <span id="dc-drawer-arrow">▼</span>
+    </button>
+    <div class="dc-section-drawer" id="dc-section-drawer">
+        <!-- JS 動態生成各分區按鈕 -->
+    </div>
+
+    <!-- 🎚️ 滑動快速選句伸縮 bar -->
+    <div class="dc-slider-wrap">
+        <div class="dc-slider-header">
+            <span>🎚️ 滑動快速選句：</span>
+            <span class="dc-slider-badge" id="dc-slider-val">第 1 / 25 題</span>
+        </div>
+        <input type="range" id="dc-item-slider" class="dc-seek-bar" min="1" max="25" value="1" step="1" oninput="dcOnSliderChange(this.value)">
+    </div>
+
+    <!-- ✨ 互動內容卡片主舞台 -->
+    <div class="dc-stage-card" id="dc-stage-container">
+        <!-- JS 動態渲染 Q&A 或 跟讀內容 -->
+    </div>
+
+    <!-- 上一題 / 隨機 / 下一題 -->
+    <div class="dc-nav-row">
+        <button type="button" class="dc-nav-btn" onclick="dcPrevItem()">⬅️ 上一題</button>
+        <button type="button" class="dc-nav-btn" onclick="dcRandomItem()">🎲 隨機抽</button>
+        <button type="button" class="dc-nav-btn" onclick="dcNextItem()">下一題 ➡️</button>
+    </div>
 </div>
     
 
@@ -9015,12 +9413,747 @@ function setMusicVolume(val) {
     if (volText) volText.textContent = `${Math.round(volume * 100)}%`;
 }
 
+// =========================================================================================
+// =========== [ 🗣️ 日常生活會話應答 & 🎤 照著我唸口語跟讀 (方案 D 完整版) ] ===========
+// =========================================================================================
+const dcQAData = [
+    // 1. 🌅 早晨與問候 (5組)
+    { cat: '🌅 早晨與問候', askZh: '早安，今天精神真好！', askEn: 'Good morning, have a great day!', ansZh: '早安！我也覺得今天很開心！', ansEn: 'Good morning! I feel happy today too!' },
+    { cat: '🌅 早晨與問候', askZh: '你好，很高興見到你！', askEn: 'Hello, nice to meet you!', ansZh: '你好，我也很高興見到你！', ansEn: 'Hello, nice to meet you too!' },
+    { cat: '🌅 早晨與問候', askZh: '你今天心情怎麼樣呀？', askEn: 'How are you feeling today?', ansZh: '我今天非常開心，謝謝你！', ansEn: 'I am feeling great today, thank you!' },
+    { cat: '🌅 早晨與問候', askZh: '昨晚睡得好不好呢？', askEn: 'Did you sleep well last night?', ansZh: '我睡得很香甜，精神滿滿！', ansEn: 'Yes, I slept very well and feel full of energy!' },
+    { cat: '🌅 早晨與問候', askZh: '今天天氣真好，我們出門吧！', askEn: 'It is sunny today, let us go out!', ansZh: '好呀！我已經準備好了！', ansEn: 'Okay! I am all ready to go!' },
+
+    // 2. 🍳 用餐與生活自理 (5組)
+    { cat: '🍳 用餐與生活自理', askZh: '肚子餓了嗎？要吃早餐囉！', askEn: 'Are you hungry? Breakfast is ready!', ansZh: '好耶！我最喜歡吃早餐了，謝謝！', ansEn: 'Yay! I love breakfast, thank you!' },
+    { cat: '🍳 用餐與生活自理', askZh: '記得洗手擦乾淨喔！', askEn: 'Remember to wash and dry your hands!', ansZh: '好的，我會用肥皂洗乾淨！', ansEn: 'Okay, I will wash them clean with soap!' },
+    { cat: '🍳 用餐與生活自理', askZh: '今天的青菜和水果好吃嗎？', askEn: 'Are the veggies and fruits yummy today?', ansZh: '好好吃喔！多吃青菜會長高！', ansEn: 'Very yummy! Eating veggies helps me grow tall!' },
+    { cat: '🍳 用餐與生活自理', askZh: '天氣有點涼，記得穿外套喔！', askEn: 'It is a little chilly, put on your coat!', ansZh: '好，我自己會把拉鍊拉好！', ansEn: 'Okay, I can zip it up by myself!' },
+    { cat: '🍳 用餐與生活自理', askZh: '玩完玩具要記得做什麼呢？', askEn: 'What should we do after playing with toys?', ansZh: '要把玩具整齊收進盒子裡！', ansEn: 'Put the toys neatly back into the box!' },
+
+    // 3. 🏫 學校與同儕交友 (5組)
+    { cat: '🏫 學校與同儕交友', askZh: '我們可以一起玩嗎？', askEn: 'Can we play together?', ansZh: '當然可以呀！大家一起玩最開心了！', ansEn: 'Of course! Playing together is so much fun!' },
+    { cat: '🏫 學校與同儕交友', askZh: '這個玩具借你玩！', askEn: 'Here, you can share this toy!', ansZh: '謝謝你跟我分享，玩完我會還你！', ansEn: 'Thank you for sharing, I will return it soon!' },
+    { cat: '🏫 學校與同儕交友', askZh: '你今天在學校學了什麼呢？', askEn: 'What did you learn at school today?', ansZh: '我學會了唱新歌，還認識了新朋友！', ansEn: 'I learned a new song and made new friends!' },
+    { cat: '🏫 學校與同儕交友', askZh: '如果不小心撞到同學怎麼辦？', askEn: 'What if you accidentally bump into a friend?', ansZh: '我會馬上說：「對不起，你還好嗎？」', ansEn: 'I will say: "I am sorry, are you okay?"' },
+    { cat: '🏫 學校與同儕交友', askZh: '下課了，你想玩溜滑梯還是畫畫？', askEn: 'Recess time! Slide or drawing?', ansZh: '我想先去玩溜滑梯，再來畫畫！', ansEn: 'I want to play on the slide first, then draw!' },
+
+    // 4. 🙏 禮貌應答與感謝 (5組)
+    { cat: '🙏 禮貌應答與感謝', askZh: '非常謝謝你的幫忙！', askEn: 'Thank you very much for your help!', ansZh: '不客氣，這是我應該做的。', ansEn: 'You are welcome, glad to help!' },
+    { cat: '🙏 禮貌應答與感謝', askZh: '請問你可以幫我拿一下書嗎？', askEn: 'Could you please pass me the book?', ansZh: '沒問題，給你，請拿好喔！', ansEn: 'No problem, here you go!' },
+    { cat: '🙏 禮貌應答與感謝', askZh: '對不起，我剛才太急了。', askEn: 'I am sorry, I was in a hurry.', ansZh: '沒關係，下次慢慢來就好囉！', ansEn: 'That is okay, just take your time next time!' },
+    { cat: '🙏 禮貌應答與感謝', askZh: '你畫的圖畫真漂亮，好棒喔！', askEn: 'Your drawing is so pretty, great job!', ansZh: '謝謝你的誇獎，我好開心！', ansEn: 'Thank you for the compliment, I am so happy!' },
+    { cat: '🙏 禮貌應答與感謝', askZh: '要回家了，該跟老師和朋友說什麼？', askEn: 'Time to go home! What do we say?', ansZh: '老師再見，各位同學明天見！', ansEn: 'Goodbye teacher, see you tomorrow friends!' },
+
+    // 5. 🌙 晚安與睡前準備 (5組)
+    { cat: '🌙 晚安與睡前準備', askZh: '刷刷牙，該準備睡覺囉！', askEn: 'Brush your teeth, it is time for bed!', ansZh: '好的，我這就去把牙齒刷得亮晶晶！', ansEn: 'Okay, I will brush my teeth nice and shiny!' },
+    { cat: '🌙 晚安與睡前準備', askZh: '晚安，祝你有個好夢！', askEn: 'Good night, sweet dreams!', ansZh: '晚安！明天早上見，我愛你！', ansEn: 'Good night! See you tomorrow, I love you!' },
+    { cat: '🌙 晚安與睡前準備', askZh: '今天有沒有發生讓你開心的事？', askEn: 'Did anything happy happen today?', ansZh: '有喔！我幫媽媽收了桌子，被誇獎了！', ansEn: 'Yes! I helped Mom clean the table and got praised!' },
+    { cat: '🌙 晚安與睡前準備', askZh: '明天要穿的衣服和書包準備好了嗎？', askEn: 'Are your clothes and backpack ready for tomorrow?', ansZh: '都放整齊囉，明天不會遲到！', ansEn: 'All neatly packed, I will not be late tomorrow!' },
+    { cat: '🌙 晚安與睡前準備', askZh: '睡覺前要不要聽一個溫暖的故事？', askEn: 'Would you like a warm bedtime story?', ansZh: '好呀！聽完故事我就乖乖閉眼睛睡覺！', ansEn: 'Yes please! Then I will close my eyes and sleep!' }
+];
+
+const dcReadData = [
+    // 6. 📜 經典簡單古詩 (6首)
+    {
+        cat: '📜 經典簡單古詩',
+        title: '《靜夜思》',
+        sub: '唐 · 李白（思念家鄉的溫柔月光）',
+        lines: [
+            { zh: '床前明月光，', en: 'Bright moonlight before my bed,' },
+            { zh: '疑是地上霜。', en: 'I thought it was frost on the ground.' },
+            { zh: '舉頭望明月，', en: 'I raise my head to gaze at the bright moon,' },
+            { zh: '低頭思故鄉。', en: 'And lower it to think of my hometown.' }
+        ]
+    },
+    {
+        cat: '📜 經典簡單古詩',
+        title: '《春曉》',
+        sub: '唐 · 孟浩然（春天的早晨與鳥鳴）',
+        lines: [
+            { zh: '春眠不覺曉，', en: 'In spring slumber, I did not notice dawn,' },
+            { zh: '處處聞啼鳥。', en: 'Everywhere I hear birds singing.' },
+            { zh: '夜來風雨聲，', en: 'Last night came the sound of wind and rain,' },
+            { zh: '花落知多少。', en: 'How many blossoms must have fallen?' }
+        ]
+    },
+    {
+        cat: '📜 經典簡單古詩',
+        title: '《詠鵝》',
+        sub: '唐 · 駱賓王（七歲寫出的可愛白鵝詩）',
+        lines: [
+            { zh: '鵝、鵝、鵝，', en: 'Goose, goose, goose,' },
+            { zh: '曲項向天歌。', en: 'Bending your neck, singing to the sky.' },
+            { zh: '白毛浮綠水，', en: 'White feathers float on green water,' },
+            { zh: '紅掌撥清波。', en: 'Red webbed feet paddle clear ripples.' }
+        ]
+    },
+    {
+        cat: '📜 經典簡單古詩',
+        title: '《憫農》',
+        sub: '唐 · 李紳（珍惜每一粒米飯）',
+        lines: [
+            { zh: '鋤禾日當午，', en: 'Weeding the crops under the noon sun,' },
+            { zh: '汗滴禾下土。', en: 'Sweat drips onto the soil beneath.' },
+            { zh: '誰知盤中飧，', en: 'Who knows that the food on our plate,' },
+            { zh: '粒粒皆辛苦。', en: 'Every single grain comes from hard work.' }
+        ]
+    },
+    {
+        cat: '📜 經典簡單古詩',
+        title: '《登鸛雀樓》',
+        sub: '唐 · 王之渙（站得高才能看得更遠）',
+        lines: [
+            { zh: '白日依山盡，', en: 'The sun sets along the mountains,' },
+            { zh: '黃河入海流。', en: 'The Yellow River flows into the sea.' },
+            { zh: '欲窮千里目，', en: 'To see a thousand miles further,' },
+            { zh: '更上一層樓。', en: 'Climb up one more story higher.' }
+        ]
+    },
+    {
+        cat: '📜 經典簡單古詩',
+        title: '《遊子吟》',
+        sub: '唐 · 孟郊（感謝媽媽滿滿的愛）',
+        lines: [
+            { zh: '慈母手中線，', en: 'Thread in the hands of a loving mother,' },
+            { zh: '遊子身上衣。', en: 'Makes clothes for her traveling child.' },
+            { zh: '誰言寸草心，', en: 'Who says the heart of tiny grass,' },
+            { zh: '報得三春暉。', en: 'Can ever repay the warmth of spring sunshine.' }
+        ]
+    },
+
+    // 7. 🎵 趣味兒歌童謠 (6首)
+    {
+        cat: '🎵 趣味兒歌童謠',
+        title: '《一閃一閃亮晶晶》',
+        sub: '節奏朗讀 · 培養語感與韻律',
+        lines: [
+            { zh: '一閃一閃亮晶晶，', en: 'Twinkle, twinkle, little star,' },
+            { zh: '滿天都是小星星。', en: 'How I wonder what you are.' },
+            { zh: '掛在天空放光明，', en: 'Up above the world so high,' },
+            { zh: '好像許多小眼睛。', en: 'Like a diamond in the sky.' }
+        ]
+    },
+    {
+        cat: '🎵 趣味兒歌童謠',
+        title: '《小兔子乖乖》',
+        sub: '生活安全童謠 · 開口練語調',
+        lines: [
+            { zh: '小兔子乖乖，把門兒開開，', en: 'Good little bunny, open the door,' },
+            { zh: '不開不開就不開，', en: 'No, no, I will not open it,' },
+            { zh: '媽媽沒回來，誰來也不開。', en: 'Mom is not back, I will not open for anyone.' },
+            { zh: '我是安全聰明的小寶貝！', en: 'I am a safe and smart little kid!' }
+        ]
+    },
+    {
+        cat: '🎵 趣味兒歌童謠',
+        title: '《小手拍拍歌》',
+        sub: '邊唸邊做動作 · 活潑有朝氣',
+        lines: [
+            { zh: '小手拍拍，小手拍拍，', en: 'Clap little hands, clap little hands,' },
+            { zh: '手指伸出來，眼睛看過來。', en: 'Stretch out your fingers, look right here.' },
+            { zh: '點點我的頭，摸摸我的耳，', en: 'Tap my head, touch my ears,' },
+            { zh: '笑得像太陽，天天都健康！', en: 'Smile like the sun, healthy every day!' }
+        ]
+    },
+    {
+        cat: '🎵 趣味兒歌童謠',
+        title: '《下雨天滴答答》',
+        sub: '擬聲詞練習 · 讓聲音更有畫面感',
+        lines: [
+            { zh: '滴答答，滴答答，下小雨啦！', en: 'Pitter patter, it is raining!' },
+            { zh: '小花點點頭，小草笑哈哈。', en: 'Little flowers nod, green grass laughs.' },
+            { zh: '撐起彩色小雨傘，', en: 'Open up my colorful umbrella,' },
+            { zh: '一步一步慢慢走回家。', en: 'Walk home slowly step by step.' }
+        ]
+    },
+    {
+        cat: '🎵 趣味兒歌童謠',
+        title: '《數鴨子》',
+        sub: '數字與節奏口語練習',
+        lines: [
+            { zh: '門前大橋下，游過一群鴨，', en: 'Under the bridge swims a flock of ducks,' },
+            { zh: '快來快來數一數，二四六七八！', en: 'Come and count them, 2, 4, 6, 7, 8!' },
+            { zh: '嘎嘎嘎嘎，真呀真多呀，', en: 'Quack quack quack, so many ducks!' },
+            { zh: '數不清到底有多少隻鴨。', en: 'Too many cute ducks to count!' }
+        ]
+    },
+    {
+        cat: '🎵 趣味兒歌童謠',
+        title: '《太陽公公起床了》',
+        sub: '早晨元氣朗讀短謠',
+        lines: [
+            { zh: '太陽公公笑瞇瞇，', en: 'Mr. Sun is smiling brightly,' },
+            { zh: '叫醒花兒和鳥兒。', en: 'Waking up the flowers and birds.' },
+            { zh: '我也伸個大懶腰，', en: 'I give a big morning stretch too,' },
+            { zh: '刷牙洗臉精神好！', en: 'Brush teeth and wash face, feeling great!' }
+        ]
+    },
+
+    // 8. 👅 有趣繞口令 (6則)
+    {
+        cat: '👅 有趣繞口令',
+        title: '《四和十》',
+        sub: '捲舌音練習 · 慢慢唸就會很清楚喔！',
+        lines: [
+            { zh: '四是四，十是十，', en: 'Four is four, ten is ten,' },
+            { zh: '十四是十四，四十是四十。', en: 'Fourteen is fourteen, forty is forty.' },
+            { zh: '不要把十四說成四十，', en: 'Do not say fourteen as forty,' },
+            { zh: '也不要把四十說成十四！', en: 'And do not say forty as fourteen!' }
+        ]
+    },
+    {
+        cat: '👅 有趣繞口令',
+        title: '《吃葡萄》',
+        sub: '唇音練習 · 越唸越好玩',
+        lines: [
+            { zh: '吃葡萄不吐葡萄皮，', en: 'Eating grapes without spitting grape skins,' },
+            { zh: '不吃葡萄倒吐葡萄皮。', en: 'Not eating grapes but spitting grape skins.' },
+            { zh: '葡萄圓圓又甜甜，', en: 'Grapes are round and sweet,' },
+            { zh: '唸完大家笑哈哈！', en: 'Everyone laughs after saying it!' }
+        ]
+    },
+    {
+        cat: '👅 有趣繞口令',
+        title: '《小花貓與小花狗》',
+        sub: '流暢說話練習 · 適合幼兒園～國小',
+        lines: [
+            { zh: '小花貓，愛吃魚，', en: 'Little spotted cat loves eating fish,' },
+            { zh: '小花狗，愛啃骨。', en: 'Little spotted dog loves chewing bones.' },
+            { zh: '花貓喵喵叫，花狗汪汪叫，', en: 'Cat goes meow, dog goes woof,' },
+            { zh: '兩個好朋友一起去散步！', en: 'Two good friends go for a walk together!' }
+        ]
+    },
+    {
+        cat: '👅 有趣繞口令',
+        title: '《紅鯉魚與綠鯉魚》',
+        sub: '經典咬字大挑戰 · 先慢再快',
+        lines: [
+            { zh: '紅鯉魚與綠鯉魚與驢，', en: 'Red carp and green carp and a donkey,' },
+            { zh: '紅鯉魚游得快，', en: 'The red carp swims fast,' },
+            { zh: '綠鯉魚游得高，', en: 'The green carp swims high,' },
+            { zh: '看誰唸得最標準！', en: 'Let us see who says it most clearly!' }
+        ]
+    },
+    {
+        cat: '👅 有趣繞口令',
+        title: '《獅子與柿子》',
+        sub: '聲調練習 · 區分一聲與四聲',
+        lines: [
+            { zh: '石獅子，吃柿子，', en: 'A stone lion eats persimmons,' },
+            { zh: '柿子甜，獅子笑，', en: 'Persimmons are sweet, the lion smiles,' },
+            { zh: '十個柿子分給十隻小獅子！', en: 'Ten persimmons shared with ten little lions!' }
+        ]
+    },
+    {
+        cat: '👅 有趣繞口令',
+        title: '《哥哥和鴿子》',
+        sub: '輕快節奏 · 練出清晰口齒',
+        lines: [
+            { zh: '哥哥過河看白鴿，', en: 'Older brother crosses the river to see white doves,' },
+            { zh: '白鴿飛過綠色河。', en: 'White doves fly over the green river.' },
+            { zh: '哥哥拍手唱首歌，', en: 'Brother claps and sings a song,' },
+            { zh: '白鴿聽了真快樂！', en: 'The white doves listen happily!' }
+        ]
+    },
+
+    // 9. 🌟 自信口語表達 (6句)
+    {
+        cat: '🌟 自信口語表達',
+        title: '《介紹我自己》',
+        sub: '練習大方開口 · 表達完整句子',
+        lines: [
+            { zh: '大家好，很高興認識你們！', en: 'Hello everyone, nice to meet you!' },
+            { zh: '我喜歡畫畫、看故事書，也喜歡交朋友。', en: 'I like drawing, reading storybooks, and making friends.' },
+            { zh: '請大家多多指教！', en: 'Nice to meet you all!' }
+        ]
+    },
+    {
+        cat: '🌟 自信口語表達',
+        title: '《說出我的想法》',
+        sub: '練習「我覺得……因為……」句型',
+        lines: [
+            { zh: '我覺得今天過得很充實，', en: 'I feel today was very fulfilling,' },
+            { zh: '因為我學會了一個新的本領，', en: 'Because I learned a new skill,' },
+            { zh: '而且我還主動幫忙做家事！', en: 'And I also helped with chores!' }
+        ]
+    },
+    {
+        cat: '🌟 自信口語表達',
+        title: '《勇敢請求協助》',
+        sub: '遇到困難時，有禮貌地清楚表達',
+        lines: [
+            { zh: '不好意思，這個題目我還不太懂，', en: 'Excuse me, I do not quite understand this question,' },
+            { zh: '請問可以再教我一次嗎？', en: 'Could you please teach me one more time?' },
+            { zh: '謝謝你的耐心說明！', en: 'Thank you for your patient explanation!' }
+        ]
+    },
+    {
+        cat: '🌟 自信口語表達',
+        title: '《讚美與鼓勵別人》',
+        sub: '練習說好話 · 成為受歡迎的小太陽',
+        lines: [
+            { zh: '你剛剛表現得非常勇敢！', en: 'You were very brave just now!' },
+            { zh: '別灰心，我們一起再試一次，', en: 'Do not give up, let us try again together,' },
+            { zh: '我相信你一定可以做得到！', en: 'I believe you can definitely do it!' }
+        ]
+    },
+    {
+        cat: '🌟 自信口語表達',
+        title: '《描述大自然的美》',
+        sub: '練習使用形容詞 · 讓說話更生動',
+        lines: [
+            { zh: '抬頭看看藍藍的天空，', en: 'Look up at the bright blue sky,' },
+            { zh: '白白的雲朵像棉花糖一樣軟綿綿的，', en: 'White clouds look soft like cotton candy,' },
+            { zh: '微風吹過來好舒服呀！', en: 'The gentle breeze feels so comfortable!' }
+        ]
+    },
+    {
+        cat: '🌟 自信口語表達',
+        title: '《給自己的每天打氣》',
+        sub: '建立自信心 · 大聲朗讀正能量',
+        lines: [
+            { zh: '我很棒，我每天都在慢慢進步！', en: 'I am awesome, I improve a little every day!' },
+            { zh: '遇到困難我不害怕，我會動腦筋想辦法。', en: 'I am not afraid of challenges, I will think of a way.' },
+            { zh: '今天也要開開心心地學習！', en: 'Let us learn happily today too!' }
+        ]
+    }
+];
+
+let dcCurrentMode = 'qa';       // 'qa' | 'read'
+let dcCurrentLang = 'both';     // 'both' | 'zh' | 'en'
+let dcSlowSpeed = false;        // false: 0.9, true: 0.72
+let dcCurrentIndex = 0;         // index in active dataset
+let dcDrawerOpen = false;
+let dcAnswerVisible = true;
+let dcInteractiveTimer = null;
+let dcReadRunId = 0;
+
+function dcFormatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function initDailyConvAudio() {
+    const audio = document.getElementById('daily-conv-audio');
+    const playBtn = document.getElementById('dc-audio-play-btn');
+    const timeEl = document.getElementById('dc-audio-time');
+    const seekEl = document.getElementById('dc-audio-seek');
+    if (!audio) return;
+
+    audio.addEventListener('loadedmetadata', () => {
+        if (timeEl) timeEl.textContent = `0:00 / ${dcFormatTime(audio.duration)}`;
+        if (seekEl && isFinite(audio.duration)) seekEl.max = audio.duration;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        if (seekEl && isFinite(audio.duration)) {
+            seekEl.max = audio.duration;
+            seekEl.value = audio.currentTime;
+        }
+        if (timeEl) {
+            const dur = isFinite(audio.duration) ? dcFormatTime(audio.duration) : '6:07';
+            timeEl.textContent = `${dcFormatTime(audio.currentTime)} / ${dur}`;
+        }
+    });
+
+    audio.addEventListener('ended', () => {
+        if (playBtn) playBtn.textContent = '▶️ 播放原音';
+    });
+}
+
+function dcToggleAudio() {
+    const audio = document.getElementById('daily-conv-audio');
+    const playBtn = document.getElementById('dc-audio-play-btn');
+    if (!audio) return;
+    dcStopAllSpeech();
+    if (audio.paused) {
+        audio.play().then(() => {
+            if (playBtn) playBtn.textContent = '⏸️ 暫停原音';
+        }).catch(e => console.log('Audio play error:', e));
+    } else {
+        audio.pause();
+        if (playBtn) playBtn.textContent = '▶️ 播放原音';
+    }
+}
+
+function dcSeekAudio(val) {
+    const audio = document.getElementById('daily-conv-audio');
+    if (!audio) return;
+    audio.currentTime = parseFloat(val) || 0;
+}
+
+function dcToggleAudioRate() {
+    const audio = document.getElementById('daily-conv-audio');
+    const btn = document.getElementById('dc-audio-rate-btn');
+    if (!audio || !btn) return;
+    if (audio.playbackRate >= 1.0) {
+        audio.playbackRate = 0.8;
+        btn.textContent = '0.8x';
+    } else {
+        audio.playbackRate = 1.0;
+        btn.textContent = '1.0x';
+    }
+}
+
+function dcToggleAudioMute() {
+    const audio = document.getElementById('daily-conv-audio');
+    const btn = document.getElementById('dc-audio-mute-btn');
+    if (!audio || !btn) return;
+    audio.muted = !audio.muted;
+    btn.textContent = audio.muted ? '🔇' : '🔊';
+}
+
+function dcGetActiveList() {
+    return dcCurrentMode === 'qa' ? dcQAData : dcReadData;
+}
+
+function dcStopAllSpeech() {
+    dcReadRunId++;
+    if (dcInteractiveTimer) {
+        clearTimeout(dcInteractiveTimer);
+        dcInteractiveTimer = null;
+    }
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+    const statusBanner = document.getElementById('dc-status-banner');
+    if (statusBanner) statusBanner.style.display = 'none';
+    document.querySelectorAll('.dc-read-line.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+}
+
+function dcSpeakUtterance(text, lang, onEndCallback) {
+    if (!('speechSynthesis' in window)) {
+        if (onEndCallback) onEndCallback();
+        return;
+    }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = dcSlowSpeed ? 0.72 : 0.9;
+    utter.onend = () => {
+        if (onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+        if (onEndCallback) onEndCallback();
+    };
+    window.speechSynthesis.speak(utter);
+}
+
+function dcSpeakPair(zh, en, onDone) {
+    const runId = dcReadRunId;
+    if (dcCurrentLang === 'zh') {
+        dcSpeakUtterance(zh, 'zh-TW', () => { if (runId === dcReadRunId && onDone) onDone(); });
+    } else if (dcCurrentLang === 'en') {
+        dcSpeakUtterance(en, 'en-US', () => { if (runId === dcReadRunId && onDone) onDone(); });
+    } else {
+        dcSpeakUtterance(zh, 'zh-TW', () => {
+            if (runId !== dcReadRunId) return;
+            dcSpeakUtterance(en, 'en-US', () => {
+                if (runId === dcReadRunId && onDone) onDone();
+            });
+        });
+    }
+}
+
+function dcSwitchMode(mode) {
+    dcStopAllSpeech();
+    dcCurrentMode = mode;
+    dcCurrentIndex = 0;
+    const tabQA = document.getElementById('dc-tab-qa');
+    const tabRead = document.getElementById('dc-tab-read');
+    if (tabQA) tabQA.classList.toggle('active', mode === 'qa');
+    if (tabRead) tabRead.classList.toggle('active', mode === 'read');
+    dcRenderSectionButtons();
+    dcRenderStage();
+}
+
+function dcSetLang(lang) {
+    dcStopAllSpeech();
+    dcCurrentLang = lang;
+    ['both', 'zh', 'en'].forEach(l => {
+        const b = document.getElementById(`dc-lang-${l}`);
+        if (b) b.classList.toggle('active', l === lang);
+    });
+    dcRenderStage();
+}
+
+function dcToggleSpeechSpeed() {
+    dcSlowSpeed = !dcSlowSpeed;
+    const btn = document.getElementById('dc-speed-btn');
+    if (btn) {
+        btn.classList.toggle('active', dcSlowSpeed);
+        btn.textContent = dcSlowSpeed ? '🐢 慢速跟讀中' : '🐢 慢速跟讀';
+    }
+}
+
+function dcToggleSectionDrawer() {
+    dcDrawerOpen = !dcDrawerOpen;
+    const drawer = document.getElementById('dc-section-drawer');
+    const arrow = document.getElementById('dc-drawer-arrow');
+    if (drawer) drawer.classList.toggle('open', dcDrawerOpen);
+    if (arrow) arrow.textContent = dcDrawerOpen ? '▲' : '▼';
+}
+
+function dcRenderSectionButtons() {
+    const drawer = document.getElementById('dc-section-drawer');
+    const label = document.getElementById('dc-drawer-label');
+    if (!drawer) return;
+    const list = dcGetActiveList();
+    const seen = [];
+    list.forEach((item, idx) => {
+        if (!seen.some(s => s.cat === item.cat)) {
+            seen.push({ cat: item.cat, firstIdx: idx });
+        }
+    });
+    if (label) {
+        label.textContent = dcCurrentMode === 'qa'
+            ? `📑 展開生活會話分區（${seen.length} 大區 / ${list.length} 題）`
+            : `📑 展開口語跟讀分區（${seen.length} 大區 / ${list.length} 篇）`;
+    }
+    const activeCat = list[dcCurrentIndex] ? list[dcCurrentIndex].cat : '';
+    drawer.innerHTML = seen.map(s => `
+        <button type="button" class="dc-sec-btn ${s.cat === activeCat ? 'active' : ''}" onclick="dcJumpToIndex(${s.firstIdx})">${s.cat}</button>
+    `).join('');
+}
+
+function dcJumpToIndex(idx) {
+    dcStopAllSpeech();
+    const list = dcGetActiveList();
+    dcCurrentIndex = Math.max(0, Math.min(idx, list.length - 1));
+    dcRenderSectionButtons();
+    dcRenderStage();
+}
+
+function dcOnSliderChange(val) {
+    const num = parseInt(val, 10) || 1;
+    dcJumpToIndex(num - 1);
+}
+
+function dcPrevItem() {
+    const list = dcGetActiveList();
+    dcJumpToIndex((dcCurrentIndex - 1 + list.length) % list.length);
+}
+
+function dcNextItem() {
+    const list = dcGetActiveList();
+    dcJumpToIndex((dcCurrentIndex + 1) % list.length);
+}
+
+function dcRandomItem() {
+    const list = dcGetActiveList();
+    let r = Math.floor(Math.random() * list.length);
+    if (r === dcCurrentIndex && list.length > 1) r = (r + 1) % list.length;
+    dcJumpToIndex(r);
+}
+
+function dcToggleAnswerHint() {
+    dcAnswerVisible = !dcAnswerVisible;
+    dcRenderStage();
+}
+
+function dcSpeakAskOnly() {
+    dcStopAllSpeech();
+    const item = dcQAData[dcCurrentIndex];
+    if (!item) return;
+    dcSpeakPair(item.askZh, item.askEn);
+}
+
+function dcSpeakAnsOnly() {
+    dcStopAllSpeech();
+    const item = dcQAData[dcCurrentIndex];
+    if (!item) return;
+    dcSpeakPair(item.ansZh, item.ansEn);
+}
+
+function dcRunQAInteractive() {
+    dcStopAllSpeech();
+    const item = dcQAData[dcCurrentIndex];
+    if (!item) return;
+    const runId = dcReadRunId;
+    const banner = document.getElementById('dc-status-banner');
+    if (banner) {
+        banner.style.display = 'block';
+        banner.textContent = '🗣️ 仔細聽我說喔…';
+    }
+    dcSpeakPair(item.askZh, item.askEn, () => {
+        if (runId !== dcReadRunId) return;
+        let sec = 3;
+        const tick = () => {
+            if (runId !== dcReadRunId) return;
+            if (sec > 0) {
+                if (banner) banner.textContent = `🙋 換小朋友大聲回答囉！(${sec} 秒)`;
+                sec--;
+                dcInteractiveTimer = setTimeout(tick, 1000);
+            } else {
+                if (banner) banner.textContent = '🌟 太棒了！來聽聽示範回答：';
+                dcSpeakPair(item.ansZh, item.ansEn, () => {
+                    if (runId !== dcReadRunId) return;
+                    if (banner) banner.textContent = '🎉 完成一組對話練習！給自己拍拍手 👏';
+                });
+            }
+        };
+        tick();
+    });
+}
+
+function dcSpeakSingleReadLine(lineIdx) {
+    dcStopAllSpeech();
+    const item = dcReadData[dcCurrentIndex];
+    if (!item || !item.lines[lineIdx]) return;
+    const runId = dcReadRunId;
+    const el = document.getElementById(`dc-rl-${lineIdx}`);
+    if (el) el.classList.add('speaking-now');
+    const line = item.lines[lineIdx];
+    dcSpeakPair(line.zh, line.en, () => {
+        if (runId === dcReadRunId && el) el.classList.remove('speaking-now');
+    });
+}
+
+function dcRunRepeatAfterMe(pauseBetween) {
+    dcStopAllSpeech();
+    const item = dcReadData[dcCurrentIndex];
+    if (!item) return;
+    const runId = dcReadRunId;
+    const banner = document.getElementById('dc-status-banner');
+    let idx = 0;
+
+    const nextLine = () => {
+        if (runId !== dcReadRunId) return;
+        document.querySelectorAll('.dc-read-line.speaking-now').forEach(e => e.classList.remove('speaking-now'));
+        if (idx >= item.lines.length) {
+            if (banner) {
+                banner.style.display = 'block';
+                banner.textContent = '🏆 唸得真好聽！口語能力大升級！';
+            }
+            return;
+        }
+        const el = document.getElementById(`dc-rl-${idx}`);
+        if (el) el.classList.add('speaking-now');
+        if (banner) {
+            banner.style.display = 'block';
+            banner.textContent = pauseBetween
+                ? `🎤 我先唸第 ${idx + 1} 句，聽完換你唸喔！`
+                : `🔊 正在朗讀第 ${idx + 1} / ${item.lines.length} 句…`;
+        }
+        const line = item.lines[idx];
+        dcSpeakPair(line.zh, line.en, () => {
+            if (runId !== dcReadRunId) return;
+            if (pauseBetween) {
+                if (banner) banner.textContent = `🗣️ 換小朋友照著唸第 ${idx + 1} 句！`;
+                dcInteractiveTimer = setTimeout(() => {
+                    idx++;
+                    nextLine();
+                }, 2600);
+            } else {
+                idx++;
+                dcInteractiveTimer = setTimeout(nextLine, 350);
+            }
+        });
+    };
+    nextLine();
+}
+
+function dcRenderStage() {
+    const container = document.getElementById('dc-stage-container');
+    const slider = document.getElementById('dc-item-slider');
+    const sliderVal = document.getElementById('dc-slider-val');
+    if (!container) return;
+
+    const list = dcGetActiveList();
+    const item = list[dcCurrentIndex];
+    if (!item) return;
+
+    if (slider) {
+        slider.min = 1;
+        slider.max = list.length;
+        slider.value = dcCurrentIndex + 1;
+    }
+    if (sliderVal) {
+        sliderVal.textContent = `第 ${dcCurrentIndex + 1} / ${list.length} ${dcCurrentMode === 'qa' ? '題' : '篇'}`;
+    }
+
+    if (dcCurrentMode === 'qa') {
+        const showZh = dcCurrentLang !== 'en';
+        const showEn = dcCurrentLang !== 'zh';
+        container.innerHTML = `
+            <div class="dc-stage-top">
+                <span class="dc-cat-badge">${item.cat}</span>
+                <span class="dc-num-badge">#${dcCurrentIndex + 1} / ${list.length}</span>
+            </div>
+            <div class="dc-role-box dc-role-ask">
+                <div class="dc-role-label" style="color:#b96b00;">
+                    <span>🗣️ 我先說（聽完請回答）</span>
+                    <button type="button" class="dc-speak-mini" onclick="dcSpeakAskOnly()">🔊 念這句</button>
+                </div>
+                ${showZh ? `<div class="dc-zh-text">「${item.askZh}」</div>` : ''}
+                ${showEn ? `<div class="dc-en-text">${item.askEn}</div>` : ''}
+            </div>
+            <button type="button" class="dc-interact-btn" onclick="dcRunQAInteractive()">
+                🎯 開始問答練習（我說 → 等你答 → 示範）
+            </button>
+            <div class="dc-status-banner" id="dc-status-banner"></div>
+            <div class="dc-role-box dc-role-ans">
+                <div class="dc-role-label" style="color:#1e7e34;">
+                    <span>🙋 小朋友可以這樣回答</span>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="dc-speak-mini" onclick="dcToggleAnswerHint()">${dcAnswerVisible ? '🙈 遮住考自己' : '👀 看示範'}</button>
+                        <button type="button" class="dc-speak-mini" onclick="dcSpeakAnsOnly()">🔊 聽示範</button>
+                    </div>
+                </div>
+                ${dcAnswerVisible
+                    ? `${showZh ? `<div class="dc-zh-text">「${item.ansZh}」</div>` : ''}${showEn ? `<div class="dc-en-text">${item.ansEn}</div>` : ''}`
+                    : `<div style="font-size:13px; color:#5a8f69; font-weight:800; padding:6px 0;">💭 先自己開口回答看看，再點「👀 看示範」喔！</div>`}
+            </div>
+        `;
+    } else {
+        const showZh = dcCurrentLang !== 'en';
+        const showEn = dcCurrentLang !== 'zh';
+        const linesHtml = item.lines.map((line, i) => `
+            <div class="dc-read-line" id="dc-rl-${i}" onclick="dcSpeakSingleReadLine(${i})" title="點擊朗讀這一句">
+                ${showZh ? `<div class="dc-zh-text" style="font-size:16.5px;">${line.zh}</div>` : ''}
+                ${showEn ? `<div class="dc-en-text">${line.en}</div>` : ''}
+            </div>
+        `).join('');
+
+        container.innerHTML = `
+            <div class="dc-stage-top">
+                <span class="dc-cat-badge">${item.cat}</span>
+                <span class="dc-num-badge">#${dcCurrentIndex + 1} / ${list.length}</span>
+            </div>
+            <div class="dc-read-title">${item.title}</div>
+            <div class="dc-read-sub">${item.sub}</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:8px;">
+                <button type="button" class="dc-interact-btn" style="margin:0; font-size:12.5px;" onclick="dcRunRepeatAfterMe(true)">
+                    🎤 逐句跟讀帶唸
+                </button>
+                <button type="button" class="dc-interact-btn" style="margin:0; font-size:12.5px; background:linear-gradient(135deg,#3498db,#2980b9);" onclick="dcRunRepeatAfterMe(false)">
+                    🔊 整篇完整朗讀
+                </button>
+            </div>
+            <div class="dc-status-banner" id="dc-status-banner"></div>
+            <div class="dc-read-lines">${linesHtml}</div>
+            <div style="text-align:center; font-size:11.5px; color:#8c6a63; font-weight:700;">
+                💡 也可以直接點上面任何一句單獨聽發音喔！
+            </div>
+        `;
+    }
+}
+
+function initDailyConvModule() {
+    initDailyConvAudio();
+    dcRenderSectionButtons();
+    dcRenderStage();
+}
+
 // 頁面載入初始化
 document.addEventListener('DOMContentLoaded', () => {
     initVocabCards();
     initShapeModule();
     initBilingualQuiz();
     initMusicPlayer();
+    initDailyConvModule();
     centerPageHorizontal();
     if (typeof setGlobalLanguage === 'function') {
         setGlobalLanguage(currentGlobalLang || 'zh-TW');
