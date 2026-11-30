@@ -462,43 +462,40 @@
         }
 
         .btn-bill {
-            padding: 10px 14px;
-            font-size: 19px;
-            font-weight: 900;
-            border-radius: 14px;
-            border: 3px solid;
+            padding: 0;
+            border-radius: 10px;
+            border: 2.5px solid;
             cursor: pointer;
-            box-shadow: 0 4px 0 rgba(0,0,0,0.2), 0 5px 12px rgba(0,0,0,0.12);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.22), 0 5px 12px rgba(0,0,0,0.14);
             transition: all 0.15s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            display: block;
+            overflow: hidden;
             user-select: none;
             width: 100%;
+            background: #ffffff;
+        }
+        .btn-bill img {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
         }
         .btn-bill:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 7px 14px rgba(0,0,0,0.15);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 0 rgba(0,0,0,0.22), 0 8px 16px rgba(0,0,0,0.18);
         }
         .btn-bill:active {
             transform: translateY(2px);
             box-shadow: 0 1px 0 rgba(0,0,0,0.2);
         }
         .btn-bill-1000 {
-            background: linear-gradient(135deg, #1e3799, #0984e3);
-            border-color: #0c2461;
-            color: #ffffff;
+            border-color: #2c5282;
         }
         .btn-bill-500 {
-            background: linear-gradient(135deg, #6c5ce7, #8e44ad);
-            border-color: #4834d4;
-            color: #ffffff;
+            border-color: #7b4f35;
         }
         .btn-bill-100 {
-            background: linear-gradient(135deg, #eb4d4b, #d63031);
-            border-color: #b71540;
-            color: #ffffff;
+            border-color: #c0392b;
         }
 
         .shop-coins-grid {
@@ -660,13 +657,20 @@
             font-size: 20px !important;
         }
 
-        /* 盤中的鈔票尺寸 */
+        /* 盤中的鈔票尺寸 (真實新台幣鈔票縮圖) */
         .tray-money-pill.btn-bill {
-            padding: 10px 18px !important;
-            border-radius: 14px !important;
-            font-size: 19px !important;
-            width: auto !important;
-            max-width: 150px !important;
+            padding: 0 !important;
+            border-radius: 8px !important;
+            width: 132px !important;
+            max-width: 132px !important;
+            overflow: hidden !important;
+            display: inline-block !important;
+        }
+        .tray-money-pill.btn-bill img {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
         }
 
         /* 🌟 動作按鈕區 (位於結帳盤右手邊) */
@@ -836,11 +840,17 @@
                     <!-- 1. 錢包區 (左) -->
                     <div class="shop-wallet-box">
                         <div class="shop-wallet-title" id="shop-wallet-title">👛 我的錢包 / 收銀櫃</div>
-                        <!-- 鈔票列 -->
+                        <!-- 鈔票列 (本國真實新台幣鈔票，流水號已打馬賽克) -->
                         <div class="shop-bills-grid">
-                            <button class="btn-bill btn-bill-1000" onclick="addMoneyToTray(1000)">💵 $1000</button>
-                            <button class="btn-bill btn-bill-500" onclick="addMoneyToTray(500)">💵 $500</button>
-                            <button class="btn-bill btn-bill-100" onclick="addMoneyToTray(100)">💵 $100</button>
+                            <button class="btn-bill btn-bill-1000" onclick="addMoneyToTray(1000)" title="新台幣 1000 元">
+                                <img src="ntd_1000.jpg" alt="新台幣 1000 元">
+                            </button>
+                            <button class="btn-bill btn-bill-500" onclick="addMoneyToTray(500)" title="新台幣 500 元">
+                                <img src="ntd_500.jpg" alt="新台幣 500 元">
+                            </button>
+                            <button class="btn-bill btn-bill-100" onclick="addMoneyToTray(100)" title="新台幣 100 元">
+                                <img src="ntd_100.jpg" alt="新台幣 100 元">
+                            </button>
                         </div>
                         <!-- 硬幣列 -->
                         <div class="shop-coins-grid">
@@ -1135,9 +1145,9 @@
         trayItems.forEach((val, idx) => {
             let tagClass = 'btn-coin btn-coin-10';
             let label = `$${val}`;
-            if (val === 1000) { tagClass = 'btn-bill btn-bill-1000'; label = '💵 $1000'; }
-            else if (val === 500) { tagClass = 'btn-bill btn-bill-500'; label = '💵 $500'; }
-            else if (val === 100) { tagClass = 'btn-bill btn-bill-100'; label = '💵 $100'; }
+            if (val === 1000) { tagClass = 'btn-bill btn-bill-1000'; label = '<img src="ntd_1000.jpg" alt="$1000">'; }
+            else if (val === 500) { tagClass = 'btn-bill btn-bill-500'; label = '<img src="ntd_500.jpg" alt="$500">'; }
+            else if (val === 100) { tagClass = 'btn-bill btn-bill-100'; label = '<img src="ntd_100.jpg" alt="$100">'; }
             else if (val === 50) { tagClass = 'btn-coin btn-coin-50'; label = '$50'; }
             else if (val === 10) { tagClass = 'btn-coin btn-coin-10'; label = '$10'; }
             else if (val === 5) { tagClass = 'btn-coin btn-coin-5'; label = '$5'; }
